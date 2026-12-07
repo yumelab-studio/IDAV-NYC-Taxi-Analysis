@@ -1,0 +1,9 @@
+
+pandas
+numpy
+pyarrow
+plotly
+geopandas
+scipy
+jupyter
+streamlit
