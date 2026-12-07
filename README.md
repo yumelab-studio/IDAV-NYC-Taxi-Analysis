@@ -20,7 +20,7 @@ This project investigates urban mobility patterns in New York City using publicl
 
 ## Data Source
 
-Data is provided by the [NYC Taxi & Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
+Data is provided by the [NYC Taxi & Limousine Commission] (https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
 
 The project uses two consecutive months of Yellow Taxi trip records, alongside taxi zone lookup data, geographic zone boundaries, and the Yellow Taxi data dictionary. The selected months will be confirmed by the team.
 
