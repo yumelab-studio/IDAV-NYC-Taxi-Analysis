@@ -65,6 +65,8 @@ Team member names and final responsibilities will be added once confirmed.
 
 The dashboard maps pickup and drop-off counts by TLC taxi zone and ranks the busiest zones. Filter by pickup date, pickup hour, or borough. Both map views use New York local pickup time so the same time filters apply to the same group of trips. The dashboard reports endpoints without a mapped zone separately.
 
+Open **Zone-to-zone routes** to rank directed pickup-to-drop-off pairs by trip count. That view shares the pickup date and hour filters and has separate borough filters for each endpoint. Enable **Include trips within one zone** to add trips whose endpoints have the same zone ID.
+
 ### Setup and demo data
 
 Use Python 3.11 or newer. From the repository root, install the project and dashboard dependencies.
@@ -98,4 +100,4 @@ python -m streamlit run geography/dashboard.py -- "data/cleaned_trips.parquet"
 
 The input needs a pickup timestamp, pickup zone ID, and drop-off zone ID. The [geography guide](geography/README.md) lists the accepted column names and explains the methods, limitations, and demo results.
 
-Open the [geographic analysis notebook](geography/geographic_analysis.ipynb) in Jupyter for the maps, zone rankings, and coverage checks. Set the trip paths and study dates in the first code cell to reproduce the analysis for the team sample.
+Open the [geographic analysis notebook](geography/geographic_analysis.ipynb) in Jupyter for the maps, zone and route rankings, and coverage checks. Set the trip paths and study dates in the first code cell to reproduce the analysis for the team sample.
