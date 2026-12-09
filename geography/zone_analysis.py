@@ -24,11 +24,14 @@ COLUMNS = {
 }
 BATCH_SIZE = 250_000
 GROUP_KEYS = ["date", "hour", "endpoint", "zone_id"]
+ENDPOINT_COLUMNS = {"Pickup": "pickup_zone_id", "Drop-off": "dropoff_zone_id"}
+ROUTE_KEYS = ["date", "hour", *ENDPOINT_COLUMNS.values()]
 
 
 @dataclass
 class TripActivity:
     counts: pd.DataFrame
+    route_counts: pd.DataFrame
     missing_pickup_times: int
 
 
@@ -36,6 +39,12 @@ class TripActivity:
 class ZoneActivity:
     zones: pd.DataFrame
     endpoints_without_geometry: int
+
+
+@dataclass
+class RouteActivity:
+    routes: pd.DataFrame
+    trips_without_mapped_route: int
 
 
 def load_zones(boundaries=ZONE_FILE, lookup=LOOKUP_FILE):
@@ -100,7 +109,7 @@ def pickup_times(values):
 
 
 def load_trip_activity(paths, date_bounds=None):
-    """Read three columns at a time and retain counts rather than individual trips."""
+    """Count zone pairs in batches and derive the endpoint counts from those pairs."""
     partial_counts = []
     missing_pickup_times = 0
     for path in paths:
@@ -115,30 +124,34 @@ def load_trip_activity(paths, date_bounds=None):
             if not include.any():
                 continue
 
-            keys = pd.DataFrame({"date": days[include], "hour": times[include].dt.hour})
-            for endpoint in ("Pickup", "Drop-off"):
+            keys = pd.DataFrame({"date": days[include], "hour": times[include].dt.hour.astype("uint8")})
+            for endpoint, column in ENDPOINT_COLUMNS.items():
                 zone_ids = pd.to_numeric(batch.loc[include, endpoint], errors="coerce")
                 valid_ids = zone_ids.between(0, 2**31 - 1) & zone_ids.mod(1).eq(0)
-                keys["zone_id"] = zone_ids.where(valid_ids, -1).astype("int32")
-                counts = keys.groupby(["date", "hour", "zone_id"], sort=False).size()
-                partial_counts.append(counts.rename("trips").reset_index().assign(endpoint=endpoint))
+                keys[column] = zone_ids.where(valid_ids, -1).astype("int32")
+            partial_counts.append(keys.groupby(ROUTE_KEYS, sort=False).size().reset_index(name="trips"))
 
     if not partial_counts:
         raise ValueError("No trips with a usable pickup timestamp fall within the input period.")
-    counts = pd.concat(partial_counts, ignore_index=True)
-    counts = counts.groupby(GROUP_KEYS, as_index=False, sort=False)["trips"].sum()
-    return TripActivity(counts, missing_pickup_times)
+    route_counts = pd.concat(partial_counts, ignore_index=True)
+    route_counts = route_counts.groupby(ROUTE_KEYS, as_index=False, sort=False)["trips"].sum()
+    endpoints = []
+    for endpoint, column in ENDPOINT_COLUMNS.items():
+        counts = route_counts.groupby(["date", "hour", column], as_index=False, sort=False)["trips"].sum()
+        endpoints.append(counts.rename(columns={column: "zone_id"}).assign(endpoint=endpoint))
+    counts = pd.concat(endpoints, ignore_index=True)[[*GROUP_KEYS, "trips"]]
+    return TripActivity(counts, route_counts, missing_pickup_times)
+
+
+def filter_by_pickup_time(counts, dates, hours):
+    start, end = map(pd.Timestamp, dates)
+    return counts.loc[counts["date"].between(start, end) & counts["hour"].between(*hours)]
 
 
 def summarize_zones(activity, zone_names, endpoint, dates, hours=(0, 23), borough=None):
     """Filter by trip start, then count each trip once at the selected endpoint."""
-    start, end = map(pd.Timestamp, dates)
-    counts = activity.counts
-    selected = counts.loc[
-        counts["endpoint"].eq(endpoint)
-        & counts["date"].between(start, end)
-        & counts["hour"].between(*hours)
-    ]
+    selected = filter_by_pickup_time(activity.counts, dates, hours)
+    selected = selected.loc[selected["endpoint"].eq(endpoint)]
     totals = selected.groupby("zone_id", as_index=False)["trips"].sum()
     without_geometry = totals.loc[~totals["zone_id"].isin(zone_names["zone_id"]), "trips"].sum()
     zones = zone_names.merge(totals, on="zone_id", how="left", validate="one_to_one")
@@ -147,6 +160,43 @@ def summarize_zones(activity, zone_names, endpoint, dates, hours=(0, 23), boroug
         zones = zones.loc[zones["Borough"].eq(borough)]
     zones = zones.sort_values(["trips", "zone_id"], ascending=[False, True], ignore_index=True)
     return ZoneActivity(zones, int(without_geometry))
+
+
+def summarize_routes(
+    activity,
+    zone_names,
+    dates,
+    hours=(0, 23),
+    *,
+    pickup_borough=None,
+    dropoff_borough=None,
+    include_same_zone=False,
+):
+    """Rank directed pickup-to-drop-off pairs with two mapped endpoints."""
+    selected = filter_by_pickup_time(activity.route_counts, dates, hours)
+    pairs = list(ENDPOINT_COLUMNS.values())
+    routes = selected.groupby(pairs, as_index=False, sort=False)["trips"].sum()
+    total = routes["trips"].sum()
+
+    for endpoint in ("pickup", "dropoff"):
+        labels = zone_names.rename(
+            columns={
+                "zone_id": f"{endpoint}_zone_id",
+                "Zone": f"{endpoint}_zone",
+                "Borough": f"{endpoint}_borough",
+            }
+        )
+        routes = routes.merge(labels, on=f"{endpoint}_zone_id", how="inner", validate="many_to_one")
+
+    unmapped = total - routes["trips"].sum()
+    if not include_same_zone:
+        routes = routes.loc[routes["pickup_zone_id"].ne(routes["dropoff_zone_id"])]
+    if pickup_borough is not None:
+        routes = routes.loc[routes["pickup_borough"].eq(pickup_borough)]
+    if dropoff_borough is not None:
+        routes = routes.loc[routes["dropoff_borough"].eq(dropoff_borough)]
+    routes = routes.sort_values(["trips", *pairs], ascending=[False, True, True], ignore_index=True)
+    return RouteActivity(routes, int(unmapped))
 
 
 def zone_map(zones, features, endpoint):
@@ -182,14 +232,41 @@ def ranked_zones(zones):
         ~top["Zone"].duplicated(keep=False),
         top["Zone"] + " (zone " + top["zone_id"].astype(str) + ")",
     )
+    return ranked_trip_chart(
+        top["trips"],
+        labels,
+        top[["Borough"]],
+        "<b>%{y}</b><br>%{customdata[0]}<br>%{x:,} trips<extra></extra>",
+    )
+
+
+def ranked_routes(routes):
+    top = routes.head(10)
+    labels = top["pickup_zone"] + " → " + top["dropoff_zone"]
+    labels = labels.where(
+        ~labels.duplicated(keep=False),
+        labels + " (" + top["pickup_zone_id"].astype(str)
+        + " → " + top["dropoff_zone_id"].astype(str) + ")",
+    )
+    return ranked_trip_chart(
+        top["trips"],
+        labels,
+        top[["pickup_zone", "pickup_borough", "dropoff_zone", "dropoff_borough"]],
+        "<b>Pickup</b> %{customdata[0]} · %{customdata[1]}"
+        "<br><b>Drop-off</b> %{customdata[2]} · %{customdata[3]}"
+        "<br>%{x:,} trips<extra></extra>",
+    )
+
+
+def ranked_trip_chart(trips, labels, customdata, hovertemplate):
     figure = go.Figure(
         go.Bar(
-            x=top["trips"],
+            x=trips,
             y=labels,
             orientation="h",
             marker_color="#187b76",
-            customdata=top[["Borough"]],
-            hovertemplate="<b>%{y}</b><br>%{customdata[0]}<br>%{x:,} trips<extra></extra>",
+            customdata=customdata,
+            hovertemplate=hovertemplate,
         )
     )
     figure.update_xaxes(title="Trips", tickformat=",d", rangemode="tozero")
