@@ -60,3 +60,42 @@ Data preparation and dashboard execution instructions will be added as developme
 - **Person C:** Geographic analysis and interactive dashboard
 
 Team member names and final responsibilities will be added once confirmed.
+
+## Geographic analysis and dashboard
+
+The dashboard maps pickup and drop-off counts by TLC taxi zone and ranks the busiest zones. Filter by pickup date, pickup hour, or borough. Both map views use New York local pickup time so the same time filters apply to the same group of trips. The dashboard reports endpoints without a mapped zone separately.
+
+### Setup and demo data
+
+Use Python 3.11 or newer. From the repository root, install the project and dashboard dependencies.
+
+```bash
+python -m pip install -r requirements.txt -r geography/requirements.txt
+```
+
+Save the following files in `geography/data/`. Keep `taxi_zones.zip` intact.
+
+| File | Use |
+| --- | --- |
+| [`taxi_zones.zip`](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip) | TLC zone boundaries, required for all runs |
+| [`taxi_zone_lookup.csv`](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv) | TLC zone names and boroughs, required for all runs |
+| [`yellow_tripdata_2024-01.parquet`](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet) | January 2024 yellow taxi records for the demo |
+| [`yellow_tripdata_2024-02.parquet`](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet) | February 2024 yellow taxi records for the demo |
+
+Start the demo dashboard from the repository root.
+
+```bash
+python -m streamlit run geography/dashboard.py
+```
+
+### Run with the team's cleaned trips
+
+For the final analysis, use the same cleaned trip data and two-month period as the project notebook. Pass the cleaned CSV or Parquet path after `--`. You can also pass separate files for each month.
+
+```bash
+python -m streamlit run geography/dashboard.py -- "data/cleaned_trips.parquet"
+```
+
+The input needs a pickup timestamp, pickup zone ID, and drop-off zone ID. The [geography guide](geography/README.md) lists the accepted column names and explains the methods, limitations, and demo results.
+
+Open the [geographic analysis notebook](geography/geographic_analysis.ipynb) in Jupyter for the maps, zone rankings, and coverage checks. Set the trip paths and study dates in the first code cell to reproduce the analysis for the team sample.
