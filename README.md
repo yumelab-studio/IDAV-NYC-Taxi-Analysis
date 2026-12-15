@@ -20,18 +20,38 @@ This project investigates urban mobility patterns in New York City using publicl
 
 ## Data Source
 
-Data is provided by the [NYC Taxi & Limousine Commission] (https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
+Data is provided by the [NYC Taxi & Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
 
-The project uses two consecutive months of Yellow Taxi trip records, alongside taxi zone lookup data, geographic zone boundaries, and the Yellow Taxi data dictionary. The selected months will be confirmed by the team.
+The project's selected study period is **May and June 2025**, using Yellow Taxi trip records, the official taxi-zone lookup, geographic boundaries, and the Yellow Taxi data dictionary (available from the TLC site; the PDF may be blocked for automated downloads).
 
 Large datasets are excluded from Git version control and must be downloaded separately.
+
+## Shared cleaned dataset: v1.0 (May–June 2025)
+
+The version-pinned **v1.0** dataset contains **8,781,950 retained trips** from **8,914,805 source records**. The documented structural cleaning excludes **132,855** records, all for nonpositive trip duration in this two-month extraction. Unusual values such as negative fare amounts, zero recorded distance and Flex Fare transactions are flagged for metric-specific handling rather than all deleted.
+
+| Source month | Source records | Retained in v1.0 |
+| --- | ---: | ---: |
+| May 2025 | 4,591,845 | 4,527,573 |
+| June 2025 | 4,322,960 | 4,254,377 |
+| **Total** | **8,914,805** | **8,781,950** |
+
+**Download location:** Shared Google Drive folder `IDAV_NYC_Taxi_Analysis/shared_data/v1/` (access is granted separately from GitHub).
+
+- `data/yellow_taxi_core_v1_2025-05.parquet`
+- `data/yellow_taxi_core_v1_2025-06.parquet`
+- `reference/taxi_zone_lookup.csv`, `reference/taxi_zones.zip`
+- `docs/release_manifest_v1.json` (provenance, SHA-256 checksums and cleaning summary)
+
+See **[team dataset handoff instructions](report/TEAM_DATASET_HANDOFF_v1.md)** for exact paths, safe reading instructions, analytical masks, and the next steps for RQ1–RQ3. The pre-release cleaning rules are retained as a **[historical review draft](report/DATA_CLEANING_POLICY_FOR_REVIEW.md)**. Version `v1.0` is a reproducible data-preparation release, **not a claim of unanimous team approval**. If the policy changes, issue `v2` and regenerate dependent results. Large Parquet data must not be committed to Git.
 
 ## Repository Structure
 
 - `notebooks/` – Individual analysis notebooks and the final merged notebook
 - `src/` – Shared data processing and visualization functions
-- `dashboard/` – Interactive dashboard application
-- `report/` – Written report and exported visualizations
+- `geography/` – Geographic analysis and Streamlit zone dashboard (includes a separate 2024 demonstration)
+- `dashboard/` – Reserved for later dashboard integration; the working geographic app is currently in `geography/dashboard.py`
+- `report/` – Written report, team handoff, `tables/` and `figures/`
 - `data/` – Local datasets (excluded from Git)
 - `requirements.txt` – Python dependencies
 
@@ -45,6 +65,10 @@ pip install -r requirements.txt
 
 Data preparation and dashboard execution instructions will be added as development progresses.
 
+## Reusable fare, tipping and outlier figures
+
+The five verified, aggregated RQ4/RQ5 figure inputs are committed under `report/tables/`; their interactive HTML exports are under `report/figures/`. The reusable, data-driven Plotly implementations are in `src/rq4_rq5_figures.py`. See [figure integration instructions](report/README_RQ4_RQ5_REUSABLE_FIGURES.md). These functions use small aggregated CSV files, not the multi-million-row Parquet inputs.
+
 ## Deliverables
 
 - Reproducible Jupyter Notebook
@@ -55,13 +79,15 @@ Data preparation and dashboard execution instructions will be added as developme
 
 ## Team Contributions
 
-- **Person A:** Data preparation, fares, tips, and outlier analysis
-- **Person B:** Temporal demand, speed, and trip duration analysis
-- **Person C:** Geographic analysis and interactive dashboard
+- **Data quality and financial analysis:** data acquisition, conservative cleaning, RQ4/RQ5, reusable figures and versioned dataset publication.
+- **Temporal demand and speed:** RQ1/RQ3 analyses, statistical comparisons and time-based plots.
+- **Geographic analysis and dashboard:** RQ2 maps, zone-to-zone flows and interactive exploration.
 
-Team member names and final responsibilities will be added once confirmed.
+Individual names and the final contribution statement will be completed for the team submission.
 
 ## Geographic analysis and dashboard
+
+**Important distinction:** The January–February **2024** records below are a self-contained geography *demonstration*. They are **not** the May–June **2025** research dataset or final geographic results. Recompute geographic findings with the shared v1.0 files before integrating them into the final report.
 
 The dashboard maps pickup and drop-off counts by TLC taxi zone and ranks the busiest zones. Filter by pickup date, pickup hour, or borough. Both map views use New York local pickup time so the same time filters apply to the same group of trips. The dashboard reports endpoints without a mapped zone separately.
 
@@ -92,10 +118,10 @@ python -m streamlit run geography/dashboard.py
 
 ### Run with the team's cleaned trips
 
-For the final analysis, use the same cleaned trip data and two-month period as the project notebook. Pass the cleaned CSV or Parquet path after `--`. You can also pass separate files for each month.
+For the final analysis, download or mount **both** v1.0 Parquet files from the shared Drive folder into your local, Git-ignored `data/` directory. Pass both file paths after `--` so the geographic app uses the **May–June 2025** project period.
 
 ```bash
-python -m streamlit run geography/dashboard.py -- "data/cleaned_trips.parquet"
+python -m streamlit run geography/dashboard.py -- "data/yellow_taxi_core_v1_2025-05.parquet" "data/yellow_taxi_core_v1_2025-06.parquet"
 ```
 
 The input needs a pickup timestamp, pickup zone ID, and drop-off zone ID. The [geography guide](geography/README.md) lists the accepted column names and explains the methods, limitations, and demo results.

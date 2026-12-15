@@ -4,7 +4,9 @@
 **Course:** Introduction to Data Analysis and Visualization (IDAV)  
 **Dataset:** TLC Yellow Taxi, May and June 2025  
 **Policy status:** **DRAFT — NOT APPROVED**  
-**Data release status:** **CANDIDATE — NOT FROZEN AS v1**
+**Data release status when this review was written:** **CANDIDATE — NOT FROZEN AS v1**
+
+> **Historical review note (added after the release):** This records the proposed cleaning rules and quality checks *before* release. A version-pinned **v1.0** was subsequently published by the data-preparation owner for downstream analyses. This document does **not** establish independent approval by every team member. For current file paths, manifests and version rules, consult [TEAM_DATASET_HANDOFF_v1.md](TEAM_DATASET_HANDOFF_v1.md) and the Drive `docs/release_manifest_v1.json`.
 
 ## 1. Purpose
 
