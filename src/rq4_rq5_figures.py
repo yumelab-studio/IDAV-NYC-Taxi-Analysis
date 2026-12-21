@@ -23,8 +23,8 @@ RQ4_DISTANCE_BINS = [
     '0-0.5', '0.5-1', '1-2', '2-3', '3-5', '5-8', '8-12', '12-20', '20-40', '40+'
 ]
 RQ5_DISTANCE_BINS = ['0.5-1', '1-2', '2-3', '3-5', '5-8', '8-12', '12-20', '20-40', '40+']
-PAYMENT_COLORS = {'Credit card': '#187B86', 'Cash': '#D99B54'}
-MONTH_COLORS = {'2025-05': '#227C9D', '2025-06': '#F39C5A'}
+PAYMENT_COLORS = {'Credit card': '#006E70', 'Cash': '#AD4A18'}
+MONTH_COLORS = {'2025-05': '#006E70', '2025-06': '#AD4A18'}
 FLAGS = [
     ('flag_negative_fare', 'Negative metered fare'),
     ('flag_zero_distance', 'Zero recorded distance'),
@@ -48,8 +48,8 @@ def _table(source: Table, columns: set[str]) -> pd.DataFrame:
 
 def _polish(fig: go.Figure, title: str, xaxis: str, yaxis: str, *, height: int = 540) -> go.Figure:
     fig.update_layout(
-        title={'text': title, 'x': 0.02, 'font': {'size': 21, 'color': '#18263C'}},
-        font={'family': 'Arial, sans-serif', 'size': 13, 'color': '#18263C'},
+        title={'text': title, 'x': 0.02, 'font': {'size': 21, 'color': '#102B37'}},
+        font={'family': 'Arial, sans-serif', 'size': 13, 'color': '#102B37'},
         paper_bgcolor='white', plot_bgcolor='white',
         hovermode='closest', height=height,
         margin={'l': 90, 'r': 40, 't': 100, 'b': 95},
@@ -123,7 +123,7 @@ def plot_recorded_card_tips_heatmap(source: Table, min_cell_n: int = 100) -> go.
     fig = go.Figure(go.Heatmap(
         x=list(range(24)), y=RQ4_DISTANCE_BINS, z=z, customdata=n,
         zmin=0, zmax=100,
-        colorscale=[[0,'#ECF4F4'],[0.5,'#8EC5C3'],[1,'#156A77']],
+        colorscale=[[0,'#ECF4F4'],[0.5,'#8EC5C3'],[1,'#005456']],
         colorbar={'title':'Recorded card tips (%)'}, hoverongaps=False,
         hovertemplate=(
             'Distance: %{y} mi<br>Pickup hour: %{x}:00<br>'

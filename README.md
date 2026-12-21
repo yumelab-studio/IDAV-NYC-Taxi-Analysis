@@ -12,6 +12,8 @@ This project investigates urban mobility patterns in New York City using publicl
 
 ## Start here
 
+**[Read the 14-page study (PDF)](report/IDAV_NYC_Yellow_Taxi.pdf)** · [Launch instructions](#installation)
+
 [Integrated notebook](notebooks/09_integrated_study.ipynb) · [Findings and verification](report/STUDY_NOTES.md) · [Submission checklist](report/SUBMISSION.md)
 
 **At similar distances, the median weekday card trip took twice as long at 11 am as at 5 am.** The meter fare rose by $4.90 in the same comparison. The two hours can have different routes and passengers.
@@ -105,8 +107,8 @@ The five verified, aggregated RQ4/RQ5 figure inputs are committed under `report/
 
 ## Team Contributions
 
-- **Data quality and financial analysis:** data acquisition, conservative cleaning, RQ4/RQ5, reusable figures and versioned dataset publication.
-- **Temporal demand and speed:** RQ1/RQ3 analyses, statistical comparisons and time-based plots.
-- **Geographic analysis and dashboard:** RQ2 maps, zone-to-zone flows and interactive exploration.
+- **Tajra Halilović — Data quality and financial analysis:** data acquisition, conservative cleaning, RQ4/RQ5, reusable figures and versioned dataset publication.
+- **Vanesa Ibrulj — Temporal demand and speed:** RQ1/RQ3 analyses, statistical comparisons and time-based plots.
+- **Lamija Imširović — Geographic analysis and dashboard:** RQ2 maps, zone-to-zone flows and interactive exploration.
 
-Individual names and the final contribution statement will be completed for the team submission.
+The report lists team contributions on page 14.

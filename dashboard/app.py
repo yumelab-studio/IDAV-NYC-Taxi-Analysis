@@ -29,7 +29,7 @@ def chart(stem, plot, note):
 
 
 def overview():
-    st.header("What changes over a similar distance?")
+    st.header("How much does the pickup hour matter?")
     st.write("Weekdays · standard rate · 2 ≤ miles < 3 · positive fare and total · motion checks passed")
     payment = st.radio("Payment", ["Credit card", "Cash"], horizontal=True)
     t = table("10_weekday_fare_duration")
@@ -39,15 +39,15 @@ def overview():
         column.metric(f"{hour:02}:00 · median duration and meter fare", f"{r.minutes:.1f} min · ${r.fare_usd:.2f}")
         column.caption(f"{int(r.records):,} records · median distance {r.miles:.2f} miles")
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=.1)
-    for row, key, label, color in [(1, "minutes", "Median minutes", "#176A72"),
-                                   (2, "fare_usd", "Median fare (USD)", "#B6541B")]:
+    for row, key, label, color in [(1, "minutes", "Median minutes", "#006E70"),
+                                   (2, "fare_usd", "Median fare (USD)", "#AD4A18")]:
         fig.add_trace(go.Scatter(x=t.index, y=t[key], mode="lines+markers", name=label,
             line=dict(color=color, width=3), customdata=t[["records", "miles"]],
             hovertemplate="%{x}:00 · %{y:.2f}<br>%{customdata[0]:,.0f} records · %{customdata[1]:.2f} mi<extra>%{fullData.name}</extra>"), row=row, col=1)
         fig.update_yaxes(title_text=label, rangemode="tozero", row=row, col=1)
-    fig.update_xaxes(dtick=2)
+    fig.update_xaxes(dtick=2, range=[-0.25, 23.25])
     fig.update_xaxes(title_text="Pickup hour in New York", row=2, col=1)
-    fig.update_layout(height=500, showlegend=False, template="plotly_white", margin=dict(t=15,b=45))
+    fig.update_layout(height=390, showlegend=False, template="plotly_white", margin=dict(t=15,b=45))
     show(fig)
     st.caption("Both panels use the same eligible records. Routes and passengers may differ by hour. These comparisons cannot isolate a causal effect of traffic.")
 
@@ -59,7 +59,8 @@ def study_data(versions):
 
 def geography():
     st.header("Where do trips begin and end?")
-    st.image(str(ROOT / "images/10_zone_sensitivity.png"), width="stretch")
+    with st.expander("Why the leading pickup zone changes"):
+        st.image(str(ROOT / "images/10_zone_sensitivity.png"), width="stretch")
     st.caption("Full-period comparison. The map below retains all in-period records. No duplicate screen is applied to the map.")
     st.caption("Full period · directed pairs between different mapped zones")
     st.dataframe(table("09_routes")[["pickup_zone", "dropoff_zone", "trips"]].head(5), hide_index=True)
@@ -87,12 +88,21 @@ def geography():
 
 
 st.set_page_config(page_title="NYC Yellow Taxi | May–June 2025", page_icon="🚕", layout="wide")
-st.sidebar.title("NYC Yellow Taxi")
+st.markdown("""<style>
+.block-container {padding-top:3.3rem; max-width:1220px}
+[data-testid="stMetric"] {border-top:4px solid #FFCA32; padding-top:.35rem}
+[data-testid="stSidebar"] h1 {letter-spacing:-.04em; font-size:1.85rem}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#c4dada}
+h2 {letter-spacing:-.035em}
+</style>""", unsafe_allow_html=True)
+st.sidebar.markdown('<div style="background:#ffca32;color:#102b37;display:inline-block;font-weight:800;padding:5px 12px;letter-spacing:2px">NYC &nbsp; / &nbsp; 06</div>', unsafe_allow_html=True)
+st.sidebar.title("Yellow Taxi")
 st.sidebar.caption("MAY – JUNE 2025   /   61 DAYS")
 view = st.sidebar.radio("Explore", ["Overview", "RQ1 · Demand", "RQ2 · Zones and routes",
                         "RQ3 · Speed", "RQ4 · Fares and tips", "RQ5 · Quality"])
 st.sidebar.markdown("**8,914,805** source records  \n**8,781,950** retained  \n**8,781,929** within pickup dates")
 st.sidebar.caption("NYC TLC Yellow Taxi. RQ4–5 use both source files. Other views restrict pickup dates.")
+st.markdown('<div style="font-weight:700;letter-spacing:2px;font-size:.79rem;color:#006E70;border-bottom:1px solid #bdd1d0;padding-bottom:9px">URBAN MOBILITY &nbsp; / &nbsp; NEW YORK CITY &nbsp; + &nbsp; MAY – JUNE 2025</div>', unsafe_allow_html=True)
 if view == "Overview":
     overview()
 elif view.startswith("RQ1"):

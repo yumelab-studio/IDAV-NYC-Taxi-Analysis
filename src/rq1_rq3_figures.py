@@ -14,9 +14,9 @@ import pandas as pd
 import plotly.graph_objects as go
 
 WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-DAY_COLORS = {'Weekday': '#1B7FBF', 'Weekend': '#D9772B'}
-PERIOD_COLORS = {'Night': '#5A4FB8', 'Midday': '#1E9E77'}
-TEXT = '#18263C'
+DAY_COLORS = {'Weekday': '#006E70', 'Weekend': '#AD4A18'}
+PERIOD_COLORS = {'Night': '#006E70', 'Midday': '#AD4A18'}
+TEXT = '#102B37'
 GRID = '#E5EAF0'
 
 
@@ -75,7 +75,7 @@ def plot_weekday_hour_heatmap(source):
                        values='mean_trips_per_day').reindex(WEEKDAYS)
     fig = go.Figure(go.Heatmap(
         x=grid.columns, y=grid.index, z=grid.values, xgap=1, ygap=1,
-        colorscale=[[0, '#ECF4F4'], [0.5, '#8EC5C3'], [1, '#156A77']],
+        colorscale=[[0, '#ECF4F4'], [0.5, '#8EC5C3'], [1, '#005456']],
         colorbar={'title': 'Trips per hour'},
         hovertemplate='%{y}, %{x}:00<br>%{z:,.0f} trips on average<extra></extra>',
     ))
