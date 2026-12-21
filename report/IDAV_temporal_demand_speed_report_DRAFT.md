@@ -10,7 +10,7 @@ These sections use the cleaned dataset v1.0 without changing it. From 8,781,950 
 
 Demand is the number of recorded trips by pickup time. Averages are calculated per day, because the period has 43 weekdays and only 18 weekend days. Speed is the recorded distance divided by the recorded duration. We use the median for speed and duration, because their distributions are skewed to the right and contain some extreme values.
 
-Weekdays and weekend days are compared with a t-test at a significance level of 0.05. One observation is one day, not one trip. Trips from the same day are not independent, and with millions of trips every small difference would look significant.
+Weekdays and weekend days are compared with a two-sided pooled-variance t-test at a significance level of 0.05. One observation is one day, not one trip. Trips from the same day are not independent, and with millions of trips every small difference would look significant.
 
 ## 2. RQ1 - When does taxi demand peak, and how do weekdays differ from weekends?
 
@@ -57,14 +57,14 @@ We compared weekday nights and weekday middays in 67 pickup zones that have at l
 
 ![Trips and speed](../images/08_rq3_figure_04_trips_and_speed.png)
 
-Over the 1,464 hours of the period, the number of trips and the median speed have a Pearson correlation of -0.86 and a Spearman correlation of -0.76. Busier hours are slower. The speed falls until about 6,000 trips per hour and then stays almost the same. This is a connection and not a proof of cause, because both values depend on how active the city is.
+Over the 1,464 hours of the period, the number of motion-eligible trips and their median speed have a Pearson correlation of -0.86 and a Spearman correlation of -0.76. Busier hours are slower. The speed falls until about 6,000 trips per hour and then stays almost the same. This is a connection and not a proof of cause, because both values depend on how active the city is.
 
 ## 4. Limitations
 
 - Two months of one year do not show seasonal changes.
 - Only yellow taxis are included, without green taxis, Uber and Lyft.
 - The data has completed trips only, so it shows served demand.
-- 136,169 rides, or 1.55% of the rows, are recorded twice, once with a positive and once with a negative fare. They stay in v1.0. Without the repeated rows the peak hours and the conclusions of all RQ1 tests are the same.
+- 136,169 keys occur twice (vendor, timestamps, zones and distance). The second entries account for 1.55% of rows. In 135,195 pairs the fares have opposite signs and sum to less than one cent in absolute value. These may reflect adjustments. A repeated key cannot establish a unique ride. They stay in v1.0. Without the repeated rows the peak hours and the conclusions of all RQ1 tests are the same.
 - Speed includes waiting in traffic, and a trip is connected to its pickup zone although it can pass through several zones.
 
 ## Source

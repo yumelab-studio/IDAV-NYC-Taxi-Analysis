@@ -1,0 +1,11 @@
+zone_id,Borough,Zone,pickups,one_per_key,exclude_negative_in_offset_pairs
+132,Queens,JFK Airport,379165,356763,356780
+237,Manhattan,Upper East Side South,378147,373195,373226
+161,Manhattan,Midtown Center,357315,351264,351294
+236,Manhattan,Upper East Side North,330365,327117,327141
+230,Manhattan,Times Sq/Theatre District,263536,257074,257116
+162,Manhattan,Midtown East,257641,253648,253666
+186,Manhattan,Penn Station/Madison Sq West,255253,250194,250208
+142,Manhattan,Lincoln Square East,247679,244295,244316
+138,Queens,LaGuardia Airport,238626,231804,231824
+170,Manhattan,Murray Hill,230387,226914,226938

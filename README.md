@@ -10,6 +10,18 @@
 
 This project investigates urban mobility patterns in New York City using publicly available NYC Yellow Taxi trip records. The analysis focuses on taxi demand, trip duration, speed, spatial patterns, fares, tips, and outliers.
 
+## Start here
+
+[Integrated notebook](notebooks/09_integrated_study.ipynb) · [Findings and verification](report/STUDY_NOTES.md) · [Submission checklist](report/SUBMISSION.md)
+
+**At similar distances, the median weekday card trip took twice as long at 11 am as at 5 am.** The meter fare rose by $4.90 in the same comparison. The two hours can have different routes and passengers.
+
+![Weekday duration and meter fares for comparable trips](images/10_fare_duration.png)
+
+**JFK leads in the recorded pickup counts by just 1,018.** Screening likely fare adjustments changes the ranking. The main analysis keeps the shared v1 records intact.
+
+![Two leading pickup zones before and after screening](images/10_zone_sensitivity.png)
+
 ## Research Questions
 
 1. When does taxi demand peak, and how do weekdays differ from weekends?
@@ -50,7 +62,7 @@ See **[team dataset handoff instructions](report/TEAM_DATASET_HANDOFF_v1.md)** f
 - `notebooks/` – Individual analysis notebooks and the final merged notebook
 - `src/` – Shared data processing and visualization functions
 - `geography/` – Geographic analysis and Streamlit zone dashboard (includes a separate 2024 demonstration)
-- `dashboard/` – Reserved for later dashboard integration; the working geographic app is currently in `geography/dashboard.py`
+- `dashboard/` – Integrated study app in `dashboard/app.py`
 - `report/` – Written report, team handoff, `tables/` and `figures/`
 - `data/` – Local datasets (excluded from Git)
 - `requirements.txt` – Python dependencies
@@ -63,7 +75,21 @@ Clone the repository, open a terminal in the project directory, and install the 
 pip install -r requirements.txt
 ```
 
-Data preparation and dashboard execution instructions will be added as development progresses.
+Use Python 3.12. From the repository root:
+
+```bash
+python -m streamlit run dashboard/app.py
+```
+
+The overview and summaries work directly from the committed tables. To enable interactive maps and time filters, copy the entire shared v1 folder into `data/v1/` (containing `data/` and `reference/`). Alternatively, before launching the app, run this once in a clean clone:
+
+```bash
+python src/rebuild_local.py
+```
+
+This downloads about 150 MB of public TLC inputs, verifies the four source fingerprints and recreates the analytical layout. It refuses to replace an existing v1 directory. Local Parquet serialization may differ from the team Drive release. The legacy candidate checks in notebooks 04–06 apply only to the original files.
+
+Open notebook 09 for the guided analysis. Its FULL option regenerates geographic and sensitivity tables and figures. Original 04–08 tables remain inputs. See [study notes](report/STUDY_NOTES.md) for reproducibility boundaries. The separate [legacy geography demo](geography/README.md) defaults to 2024. Use the integrated app above for the project.
 
 ## Reusable fare, tipping and outlier figures
 
@@ -84,46 +110,3 @@ The five verified, aggregated RQ4/RQ5 figure inputs are committed under `report/
 - **Geographic analysis and dashboard:** RQ2 maps, zone-to-zone flows and interactive exploration.
 
 Individual names and the final contribution statement will be completed for the team submission.
-
-## Geographic analysis and dashboard
-
-**Important distinction:** The January–February **2024** records below are a self-contained geography *demonstration*. They are **not** the May–June **2025** research dataset or final geographic results. Recompute geographic findings with the shared v1.0 files before integrating them into the final report.
-
-The dashboard maps pickup and drop-off counts by TLC taxi zone and ranks the busiest zones. Filter by pickup date, pickup hour, or borough. Both map views use New York local pickup time so the same time filters apply to the same group of trips. The dashboard reports endpoints without a mapped zone separately.
-
-Open **Zone-to-zone routes** to rank directed pickup-to-drop-off pairs by trip count. That view shares the pickup date and hour filters and has separate borough filters for each endpoint. Enable **Include trips within one zone** to add trips whose endpoints have the same zone ID.
-
-### Setup and demo data
-
-Use Python 3.11 or newer. From the repository root, install the project and dashboard dependencies.
-
-```bash
-python -m pip install -r requirements.txt -r geography/requirements.txt
-```
-
-Save the following files in `geography/data/`. Keep `taxi_zones.zip` intact.
-
-| File | Use |
-| --- | --- |
-| [`taxi_zones.zip`](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip) | TLC zone boundaries, required for all runs |
-| [`taxi_zone_lookup.csv`](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv) | TLC zone names and boroughs, required for all runs |
-| [`yellow_tripdata_2024-01.parquet`](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet) | January 2024 yellow taxi records for the demo |
-| [`yellow_tripdata_2024-02.parquet`](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet) | February 2024 yellow taxi records for the demo |
-
-Start the demo dashboard from the repository root.
-
-```bash
-python -m streamlit run geography/dashboard.py
-```
-
-### Run with the team's cleaned trips
-
-For the final analysis, download or mount **both** v1.0 Parquet files from the shared Drive folder into your local, Git-ignored `data/` directory. Pass both file paths after `--` so the geographic app uses the **May–June 2025** project period.
-
-```bash
-python -m streamlit run geography/dashboard.py -- "data/yellow_taxi_core_v1_2025-05.parquet" "data/yellow_taxi_core_v1_2025-06.parquet"
-```
-
-The input needs a pickup timestamp, pickup zone ID, and drop-off zone ID. The [geography guide](geography/README.md) lists the accepted column names and explains the methods, limitations, and demo results.
-
-Open the [geographic analysis notebook](geography/geographic_analysis.ipynb) in Jupyter for the maps, zone and route rankings, and coverage checks. Set the trip paths and study dates in the first code cell to reproduce the analysis for the team sample.

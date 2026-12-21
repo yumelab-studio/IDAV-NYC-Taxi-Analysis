@@ -67,16 +67,9 @@ for f in files:
 
 **Interpretation rules:** cash tips are not recorded in TLC's `tip_amount`; do not label absent recorded cash tips as zero cash tips. Keep Flex Fare (`payment_type = 0`) separate from conventional cash/card transactions. Rare high speeds and extreme cost-per-mile values are review flags, not necessarily data errors. Use the correct denominator for each research question.
 
-## 4. Run existing geographic code on the project period
+## 4. Run the study dashboard
 
-The `geography/` directory includes an **independent January–February 2024 demonstration**. To run on the team's official period, download both processed v1 Parquet files into a local `data/` folder within the cloned repo (it is ignored by Git), then from the repository root:
-
-```bash
-python -m pip install -r requirements.txt -r geography/requirements.txt
-python -m streamlit run geography/dashboard.py -- "data/yellow_taxi_core_v1_2025-05.parquet" "data/yellow_taxi_core_v1_2025-06.parquet"
-```
-
-The demo's 2024 results are **not** official results for this project's 2025 study period. Recompute before writing conclusions.
+Copy the complete v1 folder to `data/v1/` inside the clone. Keep the nested data and reference directories. From the root run `python -m pip install -r requirements.txt`, then `python -m streamlit run dashboard/app.py`. The integrated map uses the same pickup dates as RQ1. The legacy geography entry point defaults to 2024 and is separate from these results.
 
 ## 5. Reuse financial and outlier figures
 

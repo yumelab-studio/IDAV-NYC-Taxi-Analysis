@@ -1,0 +1,11 @@
+pickup_zone_id,dropoff_zone_id,trips,pickup_borough,pickup_zone,dropoff_borough,dropoff_zone
+237,236,52832,Manhattan,Upper East Side South,Manhattan,Upper East Side North
+236,237,45094,Manhattan,Upper East Side North,Manhattan,Upper East Side South
+161,237,25499,Manhattan,Midtown Center,Manhattan,Upper East Side South
+237,161,24082,Manhattan,Upper East Side South,Manhattan,Midtown Center
+161,236,20438,Manhattan,Midtown Center,Manhattan,Upper East Side North
+237,162,18748,Manhattan,Upper East Side South,Manhattan,Midtown East
+142,239,18206,Manhattan,Lincoln Square East,Manhattan,Upper West Side South
+236,161,18144,Manhattan,Upper East Side North,Manhattan,Midtown Center
+239,142,17366,Manhattan,Upper West Side South,Manhattan,Lincoln Square East
+239,238,16742,Manhattan,Upper West Side South,Manhattan,Upper West Side North
