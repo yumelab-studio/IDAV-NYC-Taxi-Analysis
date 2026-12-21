@@ -1,0 +1,1053 @@
+zone_id,Borough,Zone,trips,month,endpoint
+237,Manhattan,Upper East Side South,202759,2025-05,Pickup
+132,Queens,JFK Airport,193227,2025-05,Pickup
+161,Manhattan,Midtown Center,182218,2025-05,Pickup
+236,Manhattan,Upper East Side North,178118,2025-05,Pickup
+230,Manhattan,Times Sq/Theatre District,135812,2025-05,Pickup
+142,Manhattan,Lincoln Square East,134729,2025-05,Pickup
+162,Manhattan,Midtown East,130535,2025-05,Pickup
+186,Manhattan,Penn Station/Madison Sq West,128263,2025-05,Pickup
+138,Queens,LaGuardia Airport,124812,2025-05,Pickup
+234,Manhattan,Union Sq,117951,2025-05,Pickup
+170,Manhattan,Murray Hill,116870,2025-05,Pickup
+163,Manhattan,Midtown North,114654,2025-05,Pickup
+79,Manhattan,East Village,112824,2025-05,Pickup
+239,Manhattan,Upper West Side South,112395,2025-05,Pickup
+68,Manhattan,East Chelsea,112105,2025-05,Pickup
+48,Manhattan,Clinton East,105381,2025-05,Pickup
+249,Manhattan,West Village,96471,2025-05,Pickup
+164,Manhattan,Midtown South,94957,2025-05,Pickup
+141,Manhattan,Lenox Hill West,92445,2025-05,Pickup
+107,Manhattan,Gramercy,84787,2025-05,Pickup
+140,Manhattan,Lenox Hill East,81907,2025-05,Pickup
+238,Manhattan,Upper West Side North,81319,2025-05,Pickup
+263,Manhattan,Yorkville West,78344,2025-05,Pickup
+246,Manhattan,West Chelsea/Hudson Yards,78106,2025-05,Pickup
+229,Manhattan,Sutton Place/Turtle Bay North,68879,2025-05,Pickup
+90,Manhattan,Flatiron,68583,2025-05,Pickup
+231,Manhattan,TriBeCa/Civic Center,65243,2025-05,Pickup
+114,Manhattan,Greenwich Village South,64612,2025-05,Pickup
+113,Manhattan,Greenwich Village North,63721,2025-05,Pickup
+43,Manhattan,Central Park,60392,2025-05,Pickup
+100,Manhattan,Garment District,60137,2025-05,Pickup
+262,Manhattan,Yorkville East,58200,2025-05,Pickup
+148,Manhattan,Lower East Side,56355,2025-05,Pickup
+143,Manhattan,Lincoln Square West,52680,2025-05,Pickup
+144,Manhattan,Little Italy/NoLiTa,49999,2025-05,Pickup
+158,Manhattan,Meatpacking/West Village West,49449,2025-05,Pickup
+233,Manhattan,UN/Turtle Bay South,47733,2025-05,Pickup
+137,Manhattan,Kips Bay,47677,2025-05,Pickup
+211,Manhattan,SoHo,39393,2025-05,Pickup
+151,Manhattan,Manhattan Valley,35172,2025-05,Pickup
+75,Manhattan,East Harlem South,33285,2025-05,Pickup
+87,Manhattan,Financial District North,33234,2025-05,Pickup
+50,Manhattan,Clinton West,32951,2025-05,Pickup
+166,Manhattan,Morningside Heights,30198,2025-05,Pickup
+13,Manhattan,Battery Park City,28283,2025-05,Pickup
+125,Manhattan,Hudson Sq,23618,2025-05,Pickup
+261,Manhattan,World Trade Center,23357,2025-05,Pickup
+41,Manhattan,Central Harlem,21843,2025-05,Pickup
+74,Manhattan,East Harlem North,19053,2025-05,Pickup
+88,Manhattan,Financial District South,16004,2025-05,Pickup
+4,Manhattan,Alphabet City,15159,2025-05,Pickup
+42,Manhattan,Central Harlem North,14332,2025-05,Pickup
+70,Queens,East Elmhurst,13142,2025-05,Pickup
+24,Manhattan,Bloomingdale,13033,2025-05,Pickup
+232,Manhattan,Two Bridges/Seward Park,12551,2025-05,Pickup
+244,Manhattan,Washington Heights South,11407,2025-05,Pickup
+7,Queens,Astoria,10929,2025-05,Pickup
+209,Manhattan,Seaport,10911,2025-05,Pickup
+145,Queens,Long Island City/Hunters Point,10329,2025-05,Pickup
+224,Manhattan,Stuy Town/Peter Cooper Village,10200,2025-05,Pickup
+255,Brooklyn,Williamsburg (North Side),10187,2025-05,Pickup
+116,Manhattan,Hamilton Heights,9951,2025-05,Pickup
+45,Manhattan,Chinatown,9924,2025-05,Pickup
+226,Queens,Sunnyside,9761,2025-05,Pickup
+256,Brooklyn,Williamsburg (South Side),8428,2025-05,Pickup
+61,Brooklyn,Crown Heights North,8080,2025-05,Pickup
+112,Brooklyn,Greenpoint,7382,2025-05,Pickup
+37,Brooklyn,Bushwick South,7014,2025-05,Pickup
+65,Brooklyn,Downtown Brooklyn/MetroTech,6822,2025-05,Pickup
+152,Manhattan,Manhattanville,6727,2025-05,Pickup
+33,Brooklyn,Brooklyn Heights,6669,2025-05,Pickup
+80,Brooklyn,East Williamsburg,6573,2025-05,Pickup
+181,Brooklyn,Park Slope,6551,2025-05,Pickup
+97,Brooklyn,Fort Greene,6547,2025-05,Pickup
+66,Brooklyn,DUMBO/Vinegar Hill,6165,2025-05,Pickup
+129,Queens,Jackson Heights,6063,2025-05,Pickup
+25,Brooklyn,Boerum Hill,5956,2025-05,Pickup
+76,Brooklyn,East New York,5396,2025-05,Pickup
+130,Queens,Jamaica,5371,2025-05,Pickup
+225,Brooklyn,Stuyvesant Heights,5195,2025-05,Pickup
+188,Brooklyn,Prospect-Lefferts Gardens,5022,2025-05,Pickup
+146,Queens,Long Island City/Queens Plaza,5013,2025-05,Pickup
+17,Brooklyn,Bedford,5004,2025-05,Pickup
+89,Brooklyn,Flatbush/Ditmas Park,4963,2025-05,Pickup
+243,Manhattan,Washington Heights North,4816,2025-05,Pickup
+36,Brooklyn,Bushwick North,4729,2025-05,Pickup
+49,Brooklyn,Clinton Hill,4457,2025-05,Pickup
+260,Queens,Woodside,4316,2025-05,Pickup
+216,Queens,South Ozone Park,4272,2025-05,Pickup
+82,Queens,Elmhurst,3991,2025-05,Pickup
+179,Queens,Old Astoria,3964,2025-05,Pickup
+39,Brooklyn,Canarsie,3564,2025-05,Pickup
+197,Queens,Richmond Hill,3553,2025-05,Pickup
+168,Bronx,Mott Haven/Port Morris,3519,2025-05,Pickup
+95,Queens,Forest Hills,3297,2025-05,Pickup
+223,Queens,Steinway,3183,2025-05,Pickup
+193,Queens,Queensbridge/Ravenswood,3166,2025-05,Pickup
+35,Brooklyn,Brownsville,2983,2025-05,Pickup
+198,Queens,Ridgewood,2968,2025-05,Pickup
+72,Brooklyn,East Flatbush/Remsen Village,2855,2025-05,Pickup
+228,Brooklyn,Sunset Park West,2764,2025-05,Pickup
+91,Brooklyn,Flatlands,2675,2025-05,Pickup
+157,Queens,Maspeth,2667,2025-05,Pickup
+177,Brooklyn,Ocean Hill,2642,2025-05,Pickup
+71,Brooklyn,East Flatbush/Farragut,2604,2025-05,Pickup
+62,Brooklyn,Crown Heights South,2443,2025-05,Pickup
+10,Queens,Baisley Park,2399,2025-05,Pickup
+189,Brooklyn,Prospect Heights,2307,2025-05,Pickup
+14,Brooklyn,Bay Ridge,2298,2025-05,Pickup
+127,Manhattan,Inwood,2181,2025-05,Pickup
+247,Bronx,West Concourse,2181,2025-05,Pickup
+40,Brooklyn,Carroll Gardens,2138,2025-05,Pickup
+195,Brooklyn,Red Hook,2038,2025-05,Pickup
+52,Brooklyn,Cobble Hill,1990,2025-05,Pickup
+85,Brooklyn,Erasmus,1966,2025-05,Pickup
+159,Bronx,Melrose South,1811,2025-05,Pickup
+258,Queens,Woodhaven,1809,2025-05,Pickup
+215,Queens,South Jamaica,1792,2025-05,Pickup
+63,Brooklyn,Cypress Hills,1766,2025-05,Pickup
+12,Manhattan,Battery Park,1723,2025-05,Pickup
+69,Bronx,East Concourse/Concourse Village,1719,2025-05,Pickup
+196,Queens,Rego Park,1620,2025-05,Pickup
+106,Brooklyn,Gowanus,1595,2025-05,Pickup
+92,Queens,Flushing,1580,2025-05,Pickup
+83,Queens,Elmhurst/Maspeth,1563,2025-05,Pickup
+28,Queens,Briarwood/Jamaica Hills,1517,2025-05,Pickup
+213,Bronx,Soundview/Castle Hill,1506,2025-05,Pickup
+26,Brooklyn,Borough Park,1470,2025-05,Pickup
+134,Queens,Kew Gardens,1452,2025-05,Pickup
+56,Queens,Corona,1415,2025-05,Pickup
+77,Brooklyn,East New York/Pennsylvania Avenue,1405,2025-05,Pickup
+93,Queens,Flushing Meadows-Corona Park,1398,2025-05,Pickup
+205,Queens,Saint Albans,1385,2025-05,Pickup
+133,Brooklyn,Kensington,1383,2025-05,Pickup
+169,Bronx,Mount Hope,1373,2025-05,Pickup
+51,Bronx,Co-Op City,1316,2025-05,Pickup
+167,Bronx,Morrisania/Melrose,1255,2025-05,Pickup
+254,Bronx,Williamsbridge/Olinville,1234,2025-05,Pickup
+155,Brooklyn,Marine Park/Mill Basin,1231,2025-05,Pickup
+55,Brooklyn,Coney Island,1229,2025-05,Pickup
+165,Brooklyn,Midwood,1207,2025-05,Pickup
+182,Bronx,Parkchester,1187,2025-05,Pickup
+78,Bronx,East Tremont,1171,2025-05,Pickup
+191,Queens,Queens Village,1153,2025-05,Pickup
+235,Bronx,University Heights/Morris Heights,1147,2025-05,Pickup
+219,Queens,Springfield Gardens South,1126,2025-05,Pickup
+18,Bronx,Bedford Park,1105,2025-05,Pickup
+210,Brooklyn,Sheepshead Bay,1104,2025-05,Pickup
+212,Bronx,Soundview/Bruckner,1091,2025-05,Pickup
+160,Queens,Middle Village,1085,2025-05,Pickup
+22,Brooklyn,Bensonhurst West,1050,2025-05,Pickup
+241,Bronx,Van Cortlandt Village,989,2025-05,Pickup
+248,Bronx,West Farms/Bronx River,985,2025-05,Pickup
+119,Bronx,Highbridge,969,2025-05,Pickup
+123,Brooklyn,Homecrest,968,2025-05,Pickup
+250,Bronx,Westchester Village/Unionport,957,2025-05,Pickup
+173,Queens,North Corona,926,2025-05,Pickup
+102,Queens,Glendale,923,2025-05,Pickup
+257,Brooklyn,Windsor Terrace,923,2025-05,Pickup
+174,Bronx,Norwood,922,2025-05,Pickup
+220,Bronx,Spuyten Duyvil/Kingsbridge,907,2025-05,Pickup
+227,Brooklyn,Sunset Park East,900,2025-05,Pickup
+218,Queens,Springfield Gardens North,891,2025-05,Pickup
+217,Brooklyn,South Williamsburg,887,2025-05,Pickup
+47,Bronx,Claremont/Bathgate,884,2025-05,Pickup
+242,Bronx,Van Nest/Morris Park,863,2025-05,Pickup
+126,Bronx,Hunts Point,828,2025-05,Pickup
+121,Queens,Hillcrest/Pomonok,822,2025-05,Pickup
+180,Queens,Ozone Park,814,2025-05,Pickup
+34,Brooklyn,Brooklyn Navy Yard,808,2025-05,Pickup
+208,Bronx,Schuylerville/Edgewater Park,803,2025-05,Pickup
+222,Brooklyn,Starrett City,803,2025-05,Pickup
+131,Queens,Jamaica Estates,800,2025-05,Pickup
+147,Bronx,Longwood,789,2025-05,Pickup
+86,Queens,Far Rockaway,766,2025-05,Pickup
+135,Queens,Kew Gardens Hills,753,2025-05,Pickup
+21,Brooklyn,Bensonhurst East,723,2025-05,Pickup
+124,Queens,Howard Beach,717,2025-05,Pickup
+149,Brooklyn,Madison,714,2025-05,Pickup
+81,Bronx,Eastchester,712,2025-05,Pickup
+117,Queens,Hammels/Arverne,701,2025-05,Pickup
+60,Bronx,Crotona Park East,694,2025-05,Pickup
+259,Bronx,Woodlawn/Wakefield,686,2025-05,Pickup
+29,Brooklyn,Brighton Beach,679,2025-05,Pickup
+136,Bronx,Kingsbridge Heights,669,2025-05,Pickup
+185,Bronx,Pelham Parkway,604,2025-05,Pickup
+20,Bronx,Belmont,595,2025-05,Pickup
+94,Bronx,Fordham South,591,2025-05,Pickup
+54,Brooklyn,Columbia Street,588,2025-05,Pickup
+32,Bronx,Bronxdale,584,2025-05,Pickup
+67,Brooklyn,Dyker Heights,579,2025-05,Pickup
+108,Brooklyn,Gravesend,570,2025-05,Pickup
+200,Bronx,Riverdale/North Riverdale/Fieldston,568,2025-05,Pickup
+1,EWR,Newark Airport,531,2025-05,Pickup
+139,Queens,Laurelton,526,2025-05,Pickup
+19,Queens,Bellerose,525,2025-05,Pickup
+3,Bronx,Allerton/Pelham Gardens,522,2025-05,Pickup
+202,Manhattan,Roosevelt Island,509,2025-05,Pickup
+203,Queens,Rosedale,492,2025-05,Pickup
+122,Queens,Hollis,488,2025-05,Pickup
+190,Brooklyn,Prospect Park,467,2025-05,Pickup
+53,Queens,College Point,462,2025-05,Pickup
+171,Queens,Murray Hill-Queens,431,2025-05,Pickup
+38,Queens,Cambria Heights,407,2025-05,Pickup
+11,Brooklyn,Bath Beach,402,2025-05,Pickup
+252,Queens,Whitestone,395,2025-05,Pickup
+16,Queens,Bayside,392,2025-05,Pickup
+150,Brooklyn,Manhattan Beach,376,2025-05,Pickup
+178,Brooklyn,Ocean Parkway South,356,2025-05,Pickup
+207,Queens,Saint Michaels Cemetery/Woodside,342,2025-05,Pickup
+192,Queens,Queensboro Hill,327,2025-05,Pickup
+98,Queens,Fresh Meadows,317,2025-05,Pickup
+101,Queens,Glen Oaks,303,2025-05,Pickup
+183,Bronx,Pelham Bay,301,2025-05,Pickup
+175,Queens,Oakland Gardens,257,2025-05,Pickup
+201,Queens,Rockaway Park,257,2025-05,Pickup
+153,Manhattan,Marble Hill,242,2025-05,Pickup
+9,Queens,Auburndale,234,2025-05,Pickup
+194,Manhattan,Randalls Island,215,2025-05,Pickup
+15,Queens,Bay Terrace/Fort Totten,199,2025-05,Pickup
+73,Queens,East Flushing,196,2025-05,Pickup
+64,Queens,Douglaston,170,2025-05,Pickup
+240,Bronx,Van Cortlandt Park,156,2025-05,Pickup
+128,Manhattan,Inwood Hill Park,149,2025-05,Pickup
+31,Bronx,Bronx Park,146,2025-05,Pickup
+96,Queens,Forest Park/Highland Park,128,2025-05,Pickup
+6,Staten Island,Arrochar/Fort Wadsworth,105,2025-05,Pickup
+120,Manhattan,Highbridge Park,105,2025-05,Pickup
+154,Brooklyn,Marine Park/Floyd Bennett Field,102,2025-05,Pickup
+57,Queens,Corona,80,2025-05,Pickup
+221,Staten Island,Stapleton,79,2025-05,Pickup
+46,Bronx,City Island,77,2025-05,Pickup
+58,Bronx,Country Club,71,2025-05,Pickup
+184,Bronx,Pelham Bay Park,67,2025-05,Pickup
+115,Staten Island,Grymes Hill/Clifton,53,2025-05,Pickup
+214,Staten Island,South Beach/Dongan Hills,53,2025-05,Pickup
+23,Staten Island,Bloomfield/Emerson Hill,47,2025-05,Pickup
+8,Queens,Astoria Park,41,2025-05,Pickup
+253,Queens,Willets Point,39,2025-05,Pickup
+118,Staten Island,Heartland Village/Todt Hill,34,2025-05,Pickup
+59,Bronx,Crotona Park,31,2025-05,Pickup
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,24,2025-05,Pickup
+206,Staten Island,Saint George/New Brighton,24,2025-05,Pickup
+111,Brooklyn,Green-Wood Cemetery,23,2025-05,Pickup
+251,Staten Island,Westerleigh,23,2025-05,Pickup
+30,Queens,Broad Channel,19,2025-05,Pickup
+172,Staten Island,New Dorp/Midland Beach,18,2025-05,Pickup
+156,Staten Island,Mariners Harbor,16,2025-05,Pickup
+176,Staten Island,Oakwood,14,2025-05,Pickup
+187,Staten Island,Port Richmond,11,2025-05,Pickup
+109,Staten Island,Great Kills,9,2025-05,Pickup
+245,Staten Island,West Brighton,8,2025-05,Pickup
+2,Queens,Jamaica Bay,3,2025-05,Pickup
+204,Staten Island,Rossville/Woodrow,3,2025-05,Pickup
+44,Staten Island,Charleston/Tottenville,2,2025-05,Pickup
+5,Staten Island,Arden Heights,1,2025-05,Pickup
+84,Staten Island,Eltingville/Annadale/Prince's Bay,1,2025-05,Pickup
+99,Staten Island,Freshkills Park,1,2025-05,Pickup
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-05,Pickup
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-05,Pickup
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-05,Pickup
+110,Staten Island,Great Kills Park,0,2025-05,Pickup
+199,Bronx,Rikers Island,0,2025-05,Pickup
+237,Manhattan,Upper East Side South,184948,2025-05,Drop-off
+236,Manhattan,Upper East Side North,184293,2025-05,Drop-off
+161,Manhattan,Midtown Center,156971,2025-05,Drop-off
+230,Manhattan,Times Sq/Theatre District,135039,2025-05,Drop-off
+170,Manhattan,Murray Hill,121502,2025-05,Drop-off
+162,Manhattan,Midtown East,115798,2025-05,Drop-off
+142,Manhattan,Lincoln Square East,115731,2025-05,Drop-off
+239,Manhattan,Upper West Side South,112425,2025-05,Drop-off
+68,Manhattan,East Chelsea,112316,2025-05,Drop-off
+163,Manhattan,Midtown North,104856,2025-05,Drop-off
+141,Manhattan,Lenox Hill West,103977,2025-05,Drop-off
+234,Manhattan,Union Sq,103947,2025-05,Drop-off
+48,Manhattan,Clinton East,102155,2025-05,Drop-off
+79,Manhattan,East Village,96512,2025-05,Drop-off
+164,Manhattan,Midtown South,92719,2025-05,Drop-off
+186,Manhattan,Penn Station/Madison Sq West,91709,2025-05,Drop-off
+246,Manhattan,West Chelsea/Hudson Yards,89413,2025-05,Drop-off
+238,Manhattan,Upper West Side North,88780,2025-05,Drop-off
+229,Manhattan,Sutton Place/Turtle Bay North,83848,2025-05,Drop-off
+263,Manhattan,Yorkville West,83483,2025-05,Drop-off
+140,Manhattan,Lenox Hill East,82587,2025-05,Drop-off
+107,Manhattan,Gramercy,79704,2025-05,Drop-off
+249,Manhattan,West Village,78176,2025-05,Drop-off
+231,Manhattan,TriBeCa/Civic Center,76277,2025-05,Drop-off
+143,Manhattan,Lincoln Square West,62594,2025-05,Drop-off
+90,Manhattan,Flatiron,62542,2025-05,Drop-off
+233,Manhattan,UN/Turtle Bay South,61451,2025-05,Drop-off
+262,Manhattan,Yorkville East,61011,2025-05,Drop-off
+148,Manhattan,Lower East Side,56901,2025-05,Drop-off
+113,Manhattan,Greenwich Village North,55462,2025-05,Drop-off
+137,Manhattan,Kips Bay,54099,2025-05,Drop-off
+100,Manhattan,Garment District,53657,2025-05,Drop-off
+75,Manhattan,East Harlem South,51785,2025-05,Drop-off
+158,Manhattan,Meatpacking/West Village West,49596,2025-05,Drop-off
+132,Queens,JFK Airport,47888,2025-05,Drop-off
+114,Manhattan,Greenwich Village South,47624,2025-05,Drop-off
+50,Manhattan,Clinton West,47425,2025-05,Drop-off
+138,Queens,LaGuardia Airport,46325,2025-05,Drop-off
+144,Manhattan,Little Italy/NoLiTa,46058,2025-05,Drop-off
+43,Manhattan,Central Park,44583,2025-05,Drop-off
+87,Manhattan,Financial District North,44197,2025-05,Drop-off
+211,Manhattan,SoHo,41205,2025-05,Drop-off
+166,Manhattan,Morningside Heights,36847,2025-05,Drop-off
+151,Manhattan,Manhattan Valley,36784,2025-05,Drop-off
+74,Manhattan,East Harlem North,35404,2025-05,Drop-off
+13,Manhattan,Battery Park City,33833,2025-05,Drop-off
+41,Manhattan,Central Harlem,31238,2025-05,Drop-off
+232,Manhattan,Two Bridges/Seward Park,25725,2025-05,Drop-off
+42,Manhattan,Central Harlem North,25230,2025-05,Drop-off
+125,Manhattan,Hudson Sq,24900,2025-05,Drop-off
+261,Manhattan,World Trade Center,24579,2025-05,Drop-off
+244,Manhattan,Washington Heights South,23815,2025-05,Drop-off
+4,Manhattan,Alphabet City,21183,2025-05,Drop-off
+88,Manhattan,Financial District South,20486,2025-05,Drop-off
+224,Manhattan,Stuy Town/Peter Cooper Village,17898,2025-05,Drop-off
+116,Manhattan,Hamilton Heights,16088,2025-05,Drop-off
+24,Manhattan,Bloomingdale,14923,2025-05,Drop-off
+45,Manhattan,Chinatown,14829,2025-05,Drop-off
+243,Manhattan,Washington Heights North,14770,2025-05,Drop-off
+181,Brooklyn,Park Slope,14080,2025-05,Drop-off
+209,Manhattan,Seaport,13971,2025-05,Drop-off
+7,Queens,Astoria,13970,2025-05,Drop-off
+255,Brooklyn,Williamsburg (North Side),13531,2025-05,Drop-off
+112,Brooklyn,Greenpoint,12974,2025-05,Drop-off
+145,Queens,Long Island City/Hunters Point,12914,2025-05,Drop-off
+61,Brooklyn,Crown Heights North,12137,2025-05,Drop-off
+256,Brooklyn,Williamsburg (South Side),11893,2025-05,Drop-off
+33,Brooklyn,Brooklyn Heights,11649,2025-05,Drop-off
+37,Brooklyn,Bushwick South,10120,2025-05,Drop-off
+226,Queens,Sunnyside,8970,2025-05,Drop-off
+152,Manhattan,Manhattanville,8941,2025-05,Drop-off
+25,Brooklyn,Boerum Hill,8722,2025-05,Drop-off
+1,EWR,Newark Airport,8401,2025-05,Drop-off
+80,Brooklyn,East Williamsburg,8160,2025-05,Drop-off
+225,Brooklyn,Stuyvesant Heights,7961,2025-05,Drop-off
+97,Brooklyn,Fort Greene,7847,2025-05,Drop-off
+129,Queens,Jackson Heights,7801,2025-05,Drop-off
+65,Brooklyn,Downtown Brooklyn/MetroTech,7778,2025-05,Drop-off
+17,Brooklyn,Bedford,7763,2025-05,Drop-off
+49,Brooklyn,Clinton Hill,7717,2025-05,Drop-off
+66,Brooklyn,DUMBO/Vinegar Hill,7380,2025-05,Drop-off
+95,Queens,Forest Hills,7294,2025-05,Drop-off
+223,Queens,Steinway,7206,2025-05,Drop-off
+127,Manhattan,Inwood,6989,2025-05,Drop-off
+89,Brooklyn,Flatbush/Ditmas Park,6942,2025-05,Drop-off
+216,Queens,South Ozone Park,6720,2025-05,Drop-off
+188,Brooklyn,Prospect-Lefferts Gardens,6694,2025-05,Drop-off
+76,Brooklyn,East New York,6683,2025-05,Drop-off
+36,Brooklyn,Bushwick North,6553,2025-05,Drop-off
+130,Queens,Jamaica,5903,2025-05,Drop-off
+82,Queens,Elmhurst,5510,2025-05,Drop-off
+179,Queens,Old Astoria,5249,2025-05,Drop-off
+10,Queens,Baisley Park,5188,2025-05,Drop-off
+198,Queens,Ridgewood,5183,2025-05,Drop-off
+14,Brooklyn,Bay Ridge,5008,2025-05,Drop-off
+189,Brooklyn,Prospect Heights,4797,2025-05,Drop-off
+39,Brooklyn,Canarsie,4555,2025-05,Drop-off
+260,Queens,Woodside,4482,2025-05,Drop-off
+92,Queens,Flushing,4407,2025-05,Drop-off
+228,Brooklyn,Sunset Park West,4406,2025-05,Drop-off
+146,Queens,Long Island City/Queens Plaza,4275,2025-05,Drop-off
+40,Brooklyn,Carroll Gardens,4071,2025-05,Drop-off
+168,Bronx,Mott Haven/Port Morris,4002,2025-05,Drop-off
+93,Queens,Flushing Meadows-Corona Park,3723,2025-05,Drop-off
+197,Queens,Richmond Hill,3631,2025-05,Drop-off
+193,Queens,Queensbridge/Ravenswood,3591,2025-05,Drop-off
+62,Brooklyn,Crown Heights South,3487,2025-05,Drop-off
+35,Brooklyn,Brownsville,3419,2025-05,Drop-off
+157,Queens,Maspeth,3244,2025-05,Drop-off
+177,Brooklyn,Ocean Hill,3103,2025-05,Drop-off
+72,Brooklyn,East Flatbush/Remsen Village,3101,2025-05,Drop-off
+91,Brooklyn,Flatlands,3071,2025-05,Drop-off
+52,Brooklyn,Cobble Hill,3009,2025-05,Drop-off
+71,Brooklyn,East Flatbush/Farragut,2981,2025-05,Drop-off
+195,Brooklyn,Red Hook,2844,2025-05,Drop-off
+70,Queens,East Elmhurst,2830,2025-05,Drop-off
+56,Queens,Corona,2780,2025-05,Drop-off
+247,Bronx,West Concourse,2683,2025-05,Drop-off
+205,Queens,Saint Albans,2577,2025-05,Drop-off
+28,Queens,Briarwood/Jamaica Hills,2538,2025-05,Drop-off
+258,Queens,Woodhaven,2519,2025-05,Drop-off
+26,Brooklyn,Borough Park,2459,2025-05,Drop-off
+196,Queens,Rego Park,2457,2025-05,Drop-off
+69,Bronx,East Concourse/Concourse Village,2429,2025-05,Drop-off
+12,Manhattan,Battery Park,2413,2025-05,Drop-off
+85,Brooklyn,Erasmus,2413,2025-05,Drop-off
+219,Queens,Springfield Gardens South,2400,2025-05,Drop-off
+257,Brooklyn,Windsor Terrace,2353,2025-05,Drop-off
+106,Brooklyn,Gowanus,2319,2025-05,Drop-off
+63,Brooklyn,Cypress Hills,2249,2025-05,Drop-off
+55,Brooklyn,Coney Island,2241,2025-05,Drop-off
+215,Queens,South Jamaica,2238,2025-05,Drop-off
+202,Manhattan,Roosevelt Island,2203,2025-05,Drop-off
+160,Queens,Middle Village,2173,2025-05,Drop-off
+134,Queens,Kew Gardens,2159,2025-05,Drop-off
+220,Bronx,Spuyten Duyvil/Kingsbridge,2159,2025-05,Drop-off
+155,Brooklyn,Marine Park/Mill Basin,2093,2025-05,Drop-off
+159,Bronx,Melrose South,2009,2025-05,Drop-off
+165,Brooklyn,Midwood,1983,2025-05,Drop-off
+191,Queens,Queens Village,1968,2025-05,Drop-off
+217,Brooklyn,South Williamsburg,1942,2025-05,Drop-off
+22,Brooklyn,Bensonhurst West,1865,2025-05,Drop-off
+83,Queens,Elmhurst/Maspeth,1862,2025-05,Drop-off
+227,Brooklyn,Sunset Park East,1829,2025-05,Drop-off
+133,Brooklyn,Kensington,1822,2025-05,Drop-off
+218,Queens,Springfield Gardens North,1805,2025-05,Drop-off
+213,Bronx,Soundview/Castle Hill,1795,2025-05,Drop-off
+210,Brooklyn,Sheepshead Bay,1786,2025-05,Drop-off
+77,Brooklyn,East New York/Pennsylvania Avenue,1745,2025-05,Drop-off
+51,Bronx,Co-Op City,1744,2025-05,Drop-off
+169,Bronx,Mount Hope,1728,2025-05,Drop-off
+200,Bronx,Riverdale/North Riverdale/Fieldston,1714,2025-05,Drop-off
+174,Bronx,Norwood,1697,2025-05,Drop-off
+173,Queens,North Corona,1681,2025-05,Drop-off
+102,Queens,Glendale,1673,2025-05,Drop-off
+119,Bronx,Highbridge,1665,2025-05,Drop-off
+254,Bronx,Williamsbridge/Olinville,1660,2025-05,Drop-off
+135,Queens,Kew Gardens Hills,1651,2025-05,Drop-off
+121,Queens,Hillcrest/Pomonok,1632,2025-05,Drop-off
+235,Bronx,University Heights/Morris Heights,1632,2025-05,Drop-off
+18,Bronx,Bedford Park,1576,2025-05,Drop-off
+78,Bronx,East Tremont,1573,2025-05,Drop-off
+124,Queens,Howard Beach,1564,2025-05,Drop-off
+123,Brooklyn,Homecrest,1517,2025-05,Drop-off
+242,Bronx,Van Nest/Morris Park,1509,2025-05,Drop-off
+241,Bronx,Van Cortlandt Village,1466,2025-05,Drop-off
+131,Queens,Jamaica Estates,1437,2025-05,Drop-off
+167,Bronx,Morrisania/Melrose,1436,2025-05,Drop-off
+86,Queens,Far Rockaway,1395,2025-05,Drop-off
+208,Bronx,Schuylerville/Edgewater Park,1386,2025-05,Drop-off
+21,Brooklyn,Bensonhurst East,1345,2025-05,Drop-off
+139,Queens,Laurelton,1335,2025-05,Drop-off
+20,Bronx,Belmont,1294,2025-05,Drop-off
+16,Queens,Bayside,1282,2025-05,Drop-off
+29,Brooklyn,Brighton Beach,1258,2025-05,Drop-off
+185,Bronx,Pelham Parkway,1239,2025-05,Drop-off
+67,Brooklyn,Dyker Heights,1234,2025-05,Drop-off
+203,Queens,Rosedale,1232,2025-05,Drop-off
+126,Bronx,Hunts Point,1227,2025-05,Drop-off
+53,Queens,College Point,1217,2025-05,Drop-off
+180,Queens,Ozone Park,1216,2025-05,Drop-off
+182,Bronx,Parkchester,1208,2025-05,Drop-off
+171,Queens,Murray Hill-Queens,1198,2025-05,Drop-off
+149,Brooklyn,Madison,1187,2025-05,Drop-off
+47,Bronx,Claremont/Bathgate,1181,2025-05,Drop-off
+252,Queens,Whitestone,1140,2025-05,Drop-off
+38,Queens,Cambria Heights,1131,2025-05,Drop-off
+136,Bronx,Kingsbridge Heights,1115,2025-05,Drop-off
+54,Brooklyn,Columbia Street,1048,2025-05,Drop-off
+259,Bronx,Woodlawn/Wakefield,1028,2025-05,Drop-off
+222,Brooklyn,Starrett City,1023,2025-05,Drop-off
+212,Bronx,Soundview/Bruckner,989,2025-05,Drop-off
+250,Bronx,Westchester Village/Unionport,989,2025-05,Drop-off
+81,Bronx,Eastchester,979,2025-05,Drop-off
+117,Queens,Hammels/Arverne,974,2025-05,Drop-off
+19,Queens,Bellerose,915,2025-05,Drop-off
+98,Queens,Fresh Meadows,908,2025-05,Drop-off
+248,Bronx,West Farms/Bronx River,907,2025-05,Drop-off
+32,Bronx,Bronxdale,872,2025-05,Drop-off
+34,Brooklyn,Brooklyn Navy Yard,867,2025-05,Drop-off
+108,Brooklyn,Gravesend,857,2025-05,Drop-off
+147,Bronx,Longwood,833,2025-05,Drop-off
+190,Brooklyn,Prospect Park,828,2025-05,Drop-off
+192,Queens,Queensboro Hill,827,2025-05,Drop-off
+122,Queens,Hollis,787,2025-05,Drop-off
+194,Manhattan,Randalls Island,773,2025-05,Drop-off
+94,Bronx,Fordham South,770,2025-05,Drop-off
+128,Manhattan,Inwood Hill Park,767,2025-05,Drop-off
+60,Bronx,Crotona Park East,751,2025-05,Drop-off
+3,Bronx,Allerton/Pelham Gardens,725,2025-05,Drop-off
+15,Queens,Bay Terrace/Fort Totten,713,2025-05,Drop-off
+150,Brooklyn,Manhattan Beach,704,2025-05,Drop-off
+64,Queens,Douglaston,703,2025-05,Drop-off
+175,Queens,Oakland Gardens,697,2025-05,Drop-off
+101,Queens,Glen Oaks,680,2025-05,Drop-off
+11,Brooklyn,Bath Beach,663,2025-05,Drop-off
+201,Queens,Rockaway Park,652,2025-05,Drop-off
+9,Queens,Auburndale,637,2025-05,Drop-off
+73,Queens,East Flushing,633,2025-05,Drop-off
+178,Brooklyn,Ocean Parkway South,546,2025-05,Drop-off
+31,Bronx,Bronx Park,501,2025-05,Drop-off
+154,Brooklyn,Marine Park/Floyd Bennett Field,500,2025-05,Drop-off
+183,Bronx,Pelham Bay,489,2025-05,Drop-off
+120,Manhattan,Highbridge Park,403,2025-05,Drop-off
+153,Manhattan,Marble Hill,316,2025-05,Drop-off
+240,Bronx,Van Cortlandt Park,300,2025-05,Drop-off
+96,Queens,Forest Park/Highland Park,285,2025-05,Drop-off
+207,Queens,Saint Michaels Cemetery/Woodside,273,2025-05,Drop-off
+46,Bronx,City Island,203,2025-05,Drop-off
+58,Bronx,Country Club,168,2025-05,Drop-off
+6,Staten Island,Arrochar/Fort Wadsworth,161,2025-05,Drop-off
+214,Staten Island,South Beach/Dongan Hills,150,2025-05,Drop-off
+221,Staten Island,Stapleton,147,2025-05,Drop-off
+57,Queens,Corona,139,2025-05,Drop-off
+23,Staten Island,Bloomfield/Emerson Hill,113,2025-05,Drop-off
+253,Queens,Willets Point,112,2025-05,Drop-off
+184,Bronx,Pelham Bay Park,110,2025-05,Drop-off
+118,Staten Island,Heartland Village/Todt Hill,109,2025-05,Drop-off
+206,Staten Island,Saint George/New Brighton,107,2025-05,Drop-off
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,104,2025-05,Drop-off
+172,Staten Island,New Dorp/Midland Beach,97,2025-05,Drop-off
+115,Staten Island,Grymes Hill/Clifton,77,2025-05,Drop-off
+111,Brooklyn,Green-Wood Cemetery,74,2025-05,Drop-off
+30,Queens,Broad Channel,73,2025-05,Drop-off
+156,Staten Island,Mariners Harbor,70,2025-05,Drop-off
+8,Queens,Astoria Park,69,2025-05,Drop-off
+59,Bronx,Crotona Park,61,2025-05,Drop-off
+245,Staten Island,West Brighton,61,2025-05,Drop-off
+251,Staten Island,Westerleigh,56,2025-05,Drop-off
+84,Staten Island,Eltingville/Annadale/Prince's Bay,42,2025-05,Drop-off
+187,Staten Island,Port Richmond,36,2025-05,Drop-off
+176,Staten Island,Oakwood,35,2025-05,Drop-off
+109,Staten Island,Great Kills,34,2025-05,Drop-off
+44,Staten Island,Charleston/Tottenville,30,2025-05,Drop-off
+204,Staten Island,Rossville/Woodrow,20,2025-05,Drop-off
+5,Staten Island,Arden Heights,13,2025-05,Drop-off
+2,Queens,Jamaica Bay,10,2025-05,Drop-off
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,2,2025-05,Drop-off
+110,Staten Island,Great Kills Park,1,2025-05,Drop-off
+99,Staten Island,Freshkills Park,0,2025-05,Drop-off
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-05,Drop-off
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-05,Drop-off
+199,Bronx,Rikers Island,0,2025-05,Drop-off
+132,Queens,JFK Airport,185938,2025-06,Pickup
+237,Manhattan,Upper East Side South,175388,2025-06,Pickup
+161,Manhattan,Midtown Center,175097,2025-06,Pickup
+236,Manhattan,Upper East Side North,152247,2025-06,Pickup
+230,Manhattan,Times Sq/Theatre District,127724,2025-06,Pickup
+162,Manhattan,Midtown East,127106,2025-06,Pickup
+186,Manhattan,Penn Station/Madison Sq West,126990,2025-06,Pickup
+138,Queens,LaGuardia Airport,113814,2025-06,Pickup
+170,Manhattan,Murray Hill,113517,2025-06,Pickup
+142,Manhattan,Lincoln Square East,112950,2025-06,Pickup
+234,Manhattan,Union Sq,110724,2025-06,Pickup
+79,Manhattan,East Village,110079,2025-06,Pickup
+68,Manhattan,East Chelsea,108647,2025-06,Pickup
+163,Manhattan,Midtown North,103740,2025-06,Pickup
+48,Manhattan,Clinton East,103394,2025-06,Pickup
+239,Manhattan,Upper West Side South,101363,2025-06,Pickup
+249,Manhattan,West Village,91209,2025-06,Pickup
+164,Manhattan,Midtown South,89294,2025-06,Pickup
+141,Manhattan,Lenox Hill West,85897,2025-06,Pickup
+107,Manhattan,Gramercy,78922,2025-06,Pickup
+246,Manhattan,West Chelsea/Hudson Yards,77545,2025-06,Pickup
+140,Manhattan,Lenox Hill East,75562,2025-06,Pickup
+263,Manhattan,Yorkville West,71906,2025-06,Pickup
+238,Manhattan,Upper West Side North,70684,2025-06,Pickup
+229,Manhattan,Sutton Place/Turtle Bay North,64849,2025-06,Pickup
+90,Manhattan,Flatiron,64265,2025-06,Pickup
+231,Manhattan,TriBeCa/Civic Center,61163,2025-06,Pickup
+114,Manhattan,Greenwich Village South,58999,2025-06,Pickup
+100,Manhattan,Garment District,58826,2025-06,Pickup
+113,Manhattan,Greenwich Village North,57188,2025-06,Pickup
+148,Manhattan,Lower East Side,55026,2025-06,Pickup
+43,Manhattan,Central Park,54475,2025-06,Pickup
+262,Manhattan,Yorkville East,52839,2025-06,Pickup
+144,Manhattan,Little Italy/NoLiTa,47801,2025-06,Pickup
+233,Manhattan,UN/Turtle Bay South,47344,2025-06,Pickup
+143,Manhattan,Lincoln Square West,46540,2025-06,Pickup
+137,Manhattan,Kips Bay,45732,2025-06,Pickup
+158,Manhattan,Meatpacking/West Village West,45558,2025-06,Pickup
+211,Manhattan,SoHo,35770,2025-06,Pickup
+87,Manhattan,Financial District North,33352,2025-06,Pickup
+50,Manhattan,Clinton West,32652,2025-06,Pickup
+151,Manhattan,Manhattan Valley,32532,2025-06,Pickup
+75,Manhattan,East Harlem South,31652,2025-06,Pickup
+13,Manhattan,Battery Park City,28892,2025-06,Pickup
+261,Manhattan,World Trade Center,22933,2025-06,Pickup
+125,Manhattan,Hudson Sq,21708,2025-06,Pickup
+166,Manhattan,Morningside Heights,21471,2025-06,Pickup
+41,Manhattan,Central Harlem,20662,2025-06,Pickup
+74,Manhattan,East Harlem North,18396,2025-06,Pickup
+88,Manhattan,Financial District South,15711,2025-06,Pickup
+4,Manhattan,Alphabet City,14461,2025-06,Pickup
+42,Manhattan,Central Harlem North,14083,2025-06,Pickup
+232,Manhattan,Two Bridges/Seward Park,13142,2025-06,Pickup
+70,Queens,East Elmhurst,12869,2025-06,Pickup
+24,Manhattan,Bloomingdale,11566,2025-06,Pickup
+145,Queens,Long Island City/Hunters Point,11420,2025-06,Pickup
+7,Queens,Astoria,10964,2025-06,Pickup
+209,Manhattan,Seaport,10880,2025-06,Pickup
+255,Brooklyn,Williamsburg (North Side),10631,2025-06,Pickup
+244,Manhattan,Washington Heights South,10623,2025-06,Pickup
+224,Manhattan,Stuy Town/Peter Cooper Village,9830,2025-06,Pickup
+226,Queens,Sunnyside,9744,2025-06,Pickup
+45,Manhattan,Chinatown,9711,2025-06,Pickup
+116,Manhattan,Hamilton Heights,9277,2025-06,Pickup
+256,Brooklyn,Williamsburg (South Side),8944,2025-06,Pickup
+61,Brooklyn,Crown Heights North,8931,2025-06,Pickup
+37,Brooklyn,Bushwick South,8032,2025-06,Pickup
+112,Brooklyn,Greenpoint,7855,2025-06,Pickup
+80,Brooklyn,East Williamsburg,7292,2025-06,Pickup
+65,Brooklyn,Downtown Brooklyn/MetroTech,6856,2025-06,Pickup
+66,Brooklyn,DUMBO/Vinegar Hill,6586,2025-06,Pickup
+33,Brooklyn,Brooklyn Heights,6547,2025-06,Pickup
+181,Brooklyn,Park Slope,6475,2025-06,Pickup
+97,Brooklyn,Fort Greene,6362,2025-06,Pickup
+25,Brooklyn,Boerum Hill,6091,2025-06,Pickup
+129,Queens,Jackson Heights,5982,2025-06,Pickup
+130,Queens,Jamaica,5740,2025-06,Pickup
+152,Manhattan,Manhattanville,5682,2025-06,Pickup
+76,Brooklyn,East New York,5633,2025-06,Pickup
+225,Brooklyn,Stuyvesant Heights,5551,2025-06,Pickup
+17,Brooklyn,Bedford,5515,2025-06,Pickup
+36,Brooklyn,Bushwick North,5368,2025-06,Pickup
+188,Brooklyn,Prospect-Lefferts Gardens,5218,2025-06,Pickup
+89,Brooklyn,Flatbush/Ditmas Park,5005,2025-06,Pickup
+243,Manhattan,Washington Heights North,4957,2025-06,Pickup
+146,Queens,Long Island City/Queens Plaza,4859,2025-06,Pickup
+49,Brooklyn,Clinton Hill,4566,2025-06,Pickup
+260,Queens,Woodside,4245,2025-06,Pickup
+216,Queens,South Ozone Park,4187,2025-06,Pickup
+179,Queens,Old Astoria,3953,2025-06,Pickup
+82,Queens,Elmhurst,3860,2025-06,Pickup
+197,Queens,Richmond Hill,3814,2025-06,Pickup
+193,Queens,Queensbridge/Ravenswood,3779,2025-06,Pickup
+39,Brooklyn,Canarsie,3644,2025-06,Pickup
+168,Bronx,Mott Haven/Port Morris,3554,2025-06,Pickup
+223,Queens,Steinway,3520,2025-06,Pickup
+95,Queens,Forest Hills,3277,2025-06,Pickup
+177,Brooklyn,Ocean Hill,3056,2025-06,Pickup
+228,Brooklyn,Sunset Park West,3052,2025-06,Pickup
+198,Queens,Ridgewood,2986,2025-06,Pickup
+35,Brooklyn,Brownsville,2906,2025-06,Pickup
+72,Brooklyn,East Flatbush/Remsen Village,2863,2025-06,Pickup
+91,Brooklyn,Flatlands,2718,2025-06,Pickup
+71,Brooklyn,East Flatbush/Farragut,2630,2025-06,Pickup
+157,Queens,Maspeth,2535,2025-06,Pickup
+189,Brooklyn,Prospect Heights,2515,2025-06,Pickup
+62,Brooklyn,Crown Heights South,2491,2025-06,Pickup
+10,Queens,Baisley Park,2386,2025-06,Pickup
+247,Bronx,West Concourse,2257,2025-06,Pickup
+14,Brooklyn,Bay Ridge,2240,2025-06,Pickup
+127,Manhattan,Inwood,2199,2025-06,Pickup
+85,Brooklyn,Erasmus,2157,2025-06,Pickup
+195,Brooklyn,Red Hook,2039,2025-06,Pickup
+40,Brooklyn,Carroll Gardens,1998,2025-06,Pickup
+52,Brooklyn,Cobble Hill,1903,2025-06,Pickup
+12,Manhattan,Battery Park,1900,2025-06,Pickup
+215,Queens,South Jamaica,1860,2025-06,Pickup
+63,Brooklyn,Cypress Hills,1771,2025-06,Pickup
+258,Queens,Woodhaven,1731,2025-06,Pickup
+93,Queens,Flushing Meadows-Corona Park,1729,2025-06,Pickup
+106,Brooklyn,Gowanus,1722,2025-06,Pickup
+83,Queens,Elmhurst/Maspeth,1679,2025-06,Pickup
+92,Queens,Flushing,1615,2025-06,Pickup
+159,Bronx,Melrose South,1606,2025-06,Pickup
+69,Bronx,East Concourse/Concourse Village,1575,2025-06,Pickup
+56,Queens,Corona,1557,2025-06,Pickup
+196,Queens,Rego Park,1532,2025-06,Pickup
+28,Queens,Briarwood/Jamaica Hills,1530,2025-06,Pickup
+77,Brooklyn,East New York/Pennsylvania Avenue,1520,2025-06,Pickup
+134,Queens,Kew Gardens,1477,2025-06,Pickup
+205,Queens,Saint Albans,1462,2025-06,Pickup
+26,Brooklyn,Borough Park,1427,2025-06,Pickup
+55,Brooklyn,Coney Island,1416,2025-06,Pickup
+133,Brooklyn,Kensington,1355,2025-06,Pickup
+213,Bronx,Soundview/Castle Hill,1338,2025-06,Pickup
+254,Bronx,Williamsbridge/Olinville,1317,2025-06,Pickup
+51,Bronx,Co-Op City,1249,2025-06,Pickup
+165,Brooklyn,Midwood,1223,2025-06,Pickup
+191,Queens,Queens Village,1189,2025-06,Pickup
+219,Queens,Springfield Gardens South,1137,2025-06,Pickup
+155,Brooklyn,Marine Park/Mill Basin,1131,2025-06,Pickup
+169,Bronx,Mount Hope,1130,2025-06,Pickup
+167,Bronx,Morrisania/Melrose,1100,2025-06,Pickup
+182,Bronx,Parkchester,1093,2025-06,Pickup
+160,Queens,Middle Village,1075,2025-06,Pickup
+22,Brooklyn,Bensonhurst West,1071,2025-06,Pickup
+235,Bronx,University Heights/Morris Heights,1031,2025-06,Pickup
+210,Brooklyn,Sheepshead Bay,1028,2025-06,Pickup
+218,Queens,Springfield Gardens North,1020,2025-06,Pickup
+78,Bronx,East Tremont,1015,2025-06,Pickup
+119,Bronx,Highbridge,989,2025-06,Pickup
+217,Brooklyn,South Williamsburg,989,2025-06,Pickup
+102,Queens,Glendale,964,2025-06,Pickup
+18,Bronx,Bedford Park,963,2025-06,Pickup
+173,Queens,North Corona,927,2025-06,Pickup
+227,Brooklyn,Sunset Park East,927,2025-06,Pickup
+123,Brooklyn,Homecrest,893,2025-06,Pickup
+212,Bronx,Soundview/Bruckner,867,2025-06,Pickup
+257,Brooklyn,Windsor Terrace,864,2025-06,Pickup
+121,Queens,Hillcrest/Pomonok,860,2025-06,Pickup
+222,Brooklyn,Starrett City,851,2025-06,Pickup
+126,Bronx,Hunts Point,848,2025-06,Pickup
+250,Bronx,Westchester Village/Unionport,842,2025-06,Pickup
+220,Bronx,Spuyten Duyvil/Kingsbridge,837,2025-06,Pickup
+34,Brooklyn,Brooklyn Navy Yard,827,2025-06,Pickup
+248,Bronx,West Farms/Bronx River,815,2025-06,Pickup
+208,Bronx,Schuylerville/Edgewater Park,812,2025-06,Pickup
+180,Queens,Ozone Park,808,2025-06,Pickup
+242,Bronx,Van Nest/Morris Park,808,2025-06,Pickup
+241,Bronx,Van Cortlandt Village,795,2025-06,Pickup
+174,Bronx,Norwood,779,2025-06,Pickup
+131,Queens,Jamaica Estates,772,2025-06,Pickup
+47,Bronx,Claremont/Bathgate,755,2025-06,Pickup
+81,Bronx,Eastchester,716,2025-06,Pickup
+21,Brooklyn,Bensonhurst East,701,2025-06,Pickup
+149,Brooklyn,Madison,692,2025-06,Pickup
+136,Bronx,Kingsbridge Heights,686,2025-06,Pickup
+135,Queens,Kew Gardens Hills,678,2025-06,Pickup
+29,Brooklyn,Brighton Beach,674,2025-06,Pickup
+86,Queens,Far Rockaway,672,2025-06,Pickup
+117,Queens,Hammels/Arverne,669,2025-06,Pickup
+259,Bronx,Woodlawn/Wakefield,666,2025-06,Pickup
+124,Queens,Howard Beach,662,2025-06,Pickup
+60,Bronx,Crotona Park East,624,2025-06,Pickup
+147,Bronx,Longwood,615,2025-06,Pickup
+67,Brooklyn,Dyker Heights,605,2025-06,Pickup
+139,Queens,Laurelton,605,2025-06,Pickup
+32,Bronx,Bronxdale,599,2025-06,Pickup
+202,Manhattan,Roosevelt Island,585,2025-06,Pickup
+54,Brooklyn,Columbia Street,584,2025-06,Pickup
+20,Bronx,Belmont,566,2025-06,Pickup
+185,Bronx,Pelham Parkway,557,2025-06,Pickup
+122,Queens,Hollis,555,2025-06,Pickup
+19,Queens,Bellerose,542,2025-06,Pickup
+108,Brooklyn,Gravesend,525,2025-06,Pickup
+3,Bronx,Allerton/Pelham Gardens,502,2025-06,Pickup
+94,Bronx,Fordham South,495,2025-06,Pickup
+200,Bronx,Riverdale/North Riverdale/Fieldston,492,2025-06,Pickup
+190,Brooklyn,Prospect Park,488,2025-06,Pickup
+1,EWR,Newark Airport,485,2025-06,Pickup
+38,Queens,Cambria Heights,467,2025-06,Pickup
+53,Queens,College Point,444,2025-06,Pickup
+203,Queens,Rosedale,441,2025-06,Pickup
+171,Queens,Murray Hill-Queens,433,2025-06,Pickup
+192,Queens,Queensboro Hill,400,2025-06,Pickup
+207,Queens,Saint Michaels Cemetery/Woodside,399,2025-06,Pickup
+16,Queens,Bayside,396,2025-06,Pickup
+252,Queens,Whitestone,396,2025-06,Pickup
+150,Brooklyn,Manhattan Beach,377,2025-06,Pickup
+11,Brooklyn,Bath Beach,369,2025-06,Pickup
+178,Brooklyn,Ocean Parkway South,318,2025-06,Pickup
+201,Queens,Rockaway Park,302,2025-06,Pickup
+101,Queens,Glen Oaks,296,2025-06,Pickup
+175,Queens,Oakland Gardens,276,2025-06,Pickup
+98,Queens,Fresh Meadows,274,2025-06,Pickup
+183,Bronx,Pelham Bay,267,2025-06,Pickup
+194,Manhattan,Randalls Island,252,2025-06,Pickup
+9,Queens,Auburndale,222,2025-06,Pickup
+153,Manhattan,Marble Hill,220,2025-06,Pickup
+73,Queens,East Flushing,199,2025-06,Pickup
+15,Queens,Bay Terrace/Fort Totten,186,2025-06,Pickup
+64,Queens,Douglaston,185,2025-06,Pickup
+31,Bronx,Bronx Park,181,2025-06,Pickup
+128,Manhattan,Inwood Hill Park,167,2025-06,Pickup
+240,Bronx,Van Cortlandt Park,141,2025-06,Pickup
+6,Staten Island,Arrochar/Fort Wadsworth,120,2025-06,Pickup
+96,Queens,Forest Park/Highland Park,120,2025-06,Pickup
+8,Queens,Astoria Park,107,2025-06,Pickup
+154,Brooklyn,Marine Park/Floyd Bennett Field,106,2025-06,Pickup
+57,Queens,Corona,103,2025-06,Pickup
+184,Bronx,Pelham Bay Park,101,2025-06,Pickup
+120,Manhattan,Highbridge Park,99,2025-06,Pickup
+46,Bronx,City Island,84,2025-06,Pickup
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,76,2025-06,Pickup
+221,Staten Island,Stapleton,66,2025-06,Pickup
+58,Bronx,Country Club,59,2025-06,Pickup
+253,Queens,Willets Point,54,2025-06,Pickup
+214,Staten Island,South Beach/Dongan Hills,48,2025-06,Pickup
+115,Staten Island,Grymes Hill/Clifton,46,2025-06,Pickup
+23,Staten Island,Bloomfield/Emerson Hill,34,2025-06,Pickup
+118,Staten Island,Heartland Village/Todt Hill,29,2025-06,Pickup
+59,Bronx,Crotona Park,28,2025-06,Pickup
+30,Queens,Broad Channel,25,2025-06,Pickup
+111,Brooklyn,Green-Wood Cemetery,24,2025-06,Pickup
+172,Staten Island,New Dorp/Midland Beach,24,2025-06,Pickup
+251,Staten Island,Westerleigh,22,2025-06,Pickup
+156,Staten Island,Mariners Harbor,21,2025-06,Pickup
+245,Staten Island,West Brighton,15,2025-06,Pickup
+206,Staten Island,Saint George/New Brighton,14,2025-06,Pickup
+109,Staten Island,Great Kills,10,2025-06,Pickup
+176,Staten Island,Oakwood,10,2025-06,Pickup
+44,Staten Island,Charleston/Tottenville,8,2025-06,Pickup
+2,Queens,Jamaica Bay,5,2025-06,Pickup
+187,Staten Island,Port Richmond,5,2025-06,Pickup
+204,Staten Island,Rossville/Woodrow,4,2025-06,Pickup
+84,Staten Island,Eltingville/Annadale/Prince's Bay,3,2025-06,Pickup
+199,Bronx,Rikers Island,1,2025-06,Pickup
+5,Staten Island,Arden Heights,0,2025-06,Pickup
+99,Staten Island,Freshkills Park,0,2025-06,Pickup
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-06,Pickup
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-06,Pickup
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-06,Pickup
+110,Staten Island,Great Kills Park,0,2025-06,Pickup
+237,Manhattan,Upper East Side South,159905,2025-06,Drop-off
+236,Manhattan,Upper East Side North,158446,2025-06,Drop-off
+161,Manhattan,Midtown Center,148492,2025-06,Drop-off
+230,Manhattan,Times Sq/Theatre District,128953,2025-06,Drop-off
+170,Manhattan,Murray Hill,116431,2025-06,Drop-off
+162,Manhattan,Midtown East,113826,2025-06,Drop-off
+68,Manhattan,East Chelsea,109571,2025-06,Drop-off
+239,Manhattan,Upper West Side South,101700,2025-06,Drop-off
+48,Manhattan,Clinton East,101202,2025-06,Drop-off
+142,Manhattan,Lincoln Square East,100799,2025-06,Drop-off
+234,Manhattan,Union Sq,98528,2025-06,Drop-off
+141,Manhattan,Lenox Hill West,96368,2025-06,Drop-off
+163,Manhattan,Midtown North,95884,2025-06,Drop-off
+79,Manhattan,East Village,92691,2025-06,Drop-off
+186,Manhattan,Penn Station/Madison Sq West,91575,2025-06,Drop-off
+164,Manhattan,Midtown South,87182,2025-06,Drop-off
+246,Manhattan,West Chelsea/Hudson Yards,86611,2025-06,Drop-off
+238,Manhattan,Upper West Side North,78467,2025-06,Drop-off
+263,Manhattan,Yorkville West,78419,2025-06,Drop-off
+140,Manhattan,Lenox Hill East,77656,2025-06,Drop-off
+229,Manhattan,Sutton Place/Turtle Bay North,76639,2025-06,Drop-off
+107,Manhattan,Gramercy,73871,2025-06,Drop-off
+249,Manhattan,West Village,72658,2025-06,Drop-off
+231,Manhattan,TriBeCa/Civic Center,70620,2025-06,Drop-off
+233,Manhattan,UN/Turtle Bay South,59596,2025-06,Drop-off
+90,Manhattan,Flatiron,57404,2025-06,Drop-off
+262,Manhattan,Yorkville East,56202,2025-06,Drop-off
+143,Manhattan,Lincoln Square West,55252,2025-06,Drop-off
+100,Manhattan,Garment District,52894,2025-06,Drop-off
+148,Manhattan,Lower East Side,52672,2025-06,Drop-off
+137,Manhattan,Kips Bay,52018,2025-06,Drop-off
+113,Manhattan,Greenwich Village North,49037,2025-06,Drop-off
+75,Manhattan,East Harlem South,47921,2025-06,Drop-off
+158,Manhattan,Meatpacking/West Village West,46313,2025-06,Drop-off
+50,Manhattan,Clinton West,46053,2025-06,Drop-off
+144,Manhattan,Little Italy/NoLiTa,44441,2025-06,Drop-off
+87,Manhattan,Financial District North,43485,2025-06,Drop-off
+138,Queens,LaGuardia Airport,43436,2025-06,Drop-off
+114,Manhattan,Greenwich Village South,43282,2025-06,Drop-off
+132,Queens,JFK Airport,42973,2025-06,Drop-off
+43,Manhattan,Central Park,40405,2025-06,Drop-off
+211,Manhattan,SoHo,37271,2025-06,Drop-off
+151,Manhattan,Manhattan Valley,34185,2025-06,Drop-off
+13,Manhattan,Battery Park City,33544,2025-06,Drop-off
+74,Manhattan,East Harlem North,33397,2025-06,Drop-off
+41,Manhattan,Central Harlem,28538,2025-06,Drop-off
+166,Manhattan,Morningside Heights,27972,2025-06,Drop-off
+232,Manhattan,Two Bridges/Seward Park,24092,2025-06,Drop-off
+42,Manhattan,Central Harlem North,23840,2025-06,Drop-off
+261,Manhattan,World Trade Center,23839,2025-06,Drop-off
+244,Manhattan,Washington Heights South,22287,2025-06,Drop-off
+125,Manhattan,Hudson Sq,22281,2025-06,Drop-off
+88,Manhattan,Financial District South,20204,2025-06,Drop-off
+4,Manhattan,Alphabet City,19833,2025-06,Drop-off
+224,Manhattan,Stuy Town/Peter Cooper Village,16884,2025-06,Drop-off
+116,Manhattan,Hamilton Heights,14645,2025-06,Drop-off
+243,Manhattan,Washington Heights North,13950,2025-06,Drop-off
+45,Manhattan,Chinatown,13908,2025-06,Drop-off
+7,Queens,Astoria,13809,2025-06,Drop-off
+255,Brooklyn,Williamsburg (North Side),13688,2025-06,Drop-off
+24,Manhattan,Bloomingdale,13438,2025-06,Drop-off
+209,Manhattan,Seaport,13285,2025-06,Drop-off
+145,Queens,Long Island City/Hunters Point,13223,2025-06,Drop-off
+181,Brooklyn,Park Slope,13166,2025-06,Drop-off
+112,Brooklyn,Greenpoint,13063,2025-06,Drop-off
+61,Brooklyn,Crown Heights North,12448,2025-06,Drop-off
+256,Brooklyn,Williamsburg (South Side),11947,2025-06,Drop-off
+33,Brooklyn,Brooklyn Heights,11414,2025-06,Drop-off
+37,Brooklyn,Bushwick South,11126,2025-06,Drop-off
+226,Queens,Sunnyside,9183,2025-06,Drop-off
+25,Brooklyn,Boerum Hill,8634,2025-06,Drop-off
+80,Brooklyn,East Williamsburg,8498,2025-06,Drop-off
+225,Brooklyn,Stuyvesant Heights,8248,2025-06,Drop-off
+17,Brooklyn,Bedford,7847,2025-06,Drop-off
+129,Queens,Jackson Heights,7833,2025-06,Drop-off
+152,Manhattan,Manhattanville,7721,2025-06,Drop-off
+65,Brooklyn,Downtown Brooklyn/MetroTech,7698,2025-06,Drop-off
+49,Brooklyn,Clinton Hill,7620,2025-06,Drop-off
+97,Brooklyn,Fort Greene,7575,2025-06,Drop-off
+66,Brooklyn,DUMBO/Vinegar Hill,7525,2025-06,Drop-off
+1,EWR,Newark Airport,7468,2025-06,Drop-off
+36,Brooklyn,Bushwick North,7375,2025-06,Drop-off
+89,Brooklyn,Flatbush/Ditmas Park,7183,2025-06,Drop-off
+95,Queens,Forest Hills,7181,2025-06,Drop-off
+223,Queens,Steinway,7104,2025-06,Drop-off
+216,Queens,South Ozone Park,6996,2025-06,Drop-off
+188,Brooklyn,Prospect-Lefferts Gardens,6957,2025-06,Drop-off
+76,Brooklyn,East New York,6942,2025-06,Drop-off
+127,Manhattan,Inwood,6436,2025-06,Drop-off
+130,Queens,Jamaica,6223,2025-06,Drop-off
+198,Queens,Ridgewood,5605,2025-06,Drop-off
+82,Queens,Elmhurst,5488,2025-06,Drop-off
+179,Queens,Old Astoria,5456,2025-06,Drop-off
+10,Queens,Baisley Park,5322,2025-06,Drop-off
+92,Queens,Flushing,4925,2025-06,Drop-off
+14,Brooklyn,Bay Ridge,4844,2025-06,Drop-off
+228,Brooklyn,Sunset Park West,4779,2025-06,Drop-off
+189,Brooklyn,Prospect Heights,4723,2025-06,Drop-off
+39,Brooklyn,Canarsie,4607,2025-06,Drop-off
+260,Queens,Woodside,4602,2025-06,Drop-off
+146,Queens,Long Island City/Queens Plaza,4509,2025-06,Drop-off
+193,Queens,Queensbridge/Ravenswood,4309,2025-06,Drop-off
+93,Queens,Flushing Meadows-Corona Park,4126,2025-06,Drop-off
+168,Bronx,Mott Haven/Port Morris,4042,2025-06,Drop-off
+197,Queens,Richmond Hill,3982,2025-06,Drop-off
+40,Brooklyn,Carroll Gardens,3812,2025-06,Drop-off
+62,Brooklyn,Crown Heights South,3518,2025-06,Drop-off
+35,Brooklyn,Brownsville,3489,2025-06,Drop-off
+177,Brooklyn,Ocean Hill,3321,2025-06,Drop-off
+72,Brooklyn,East Flatbush/Remsen Village,3083,2025-06,Drop-off
+247,Bronx,West Concourse,3064,2025-06,Drop-off
+157,Queens,Maspeth,3034,2025-06,Drop-off
+91,Brooklyn,Flatlands,3010,2025-06,Drop-off
+71,Brooklyn,East Flatbush/Farragut,2983,2025-06,Drop-off
+56,Queens,Corona,2962,2025-06,Drop-off
+52,Brooklyn,Cobble Hill,2902,2025-06,Drop-off
+70,Queens,East Elmhurst,2753,2025-06,Drop-off
+12,Manhattan,Battery Park,2719,2025-06,Drop-off
+195,Brooklyn,Red Hook,2700,2025-06,Drop-off
+205,Queens,Saint Albans,2651,2025-06,Drop-off
+28,Queens,Briarwood/Jamaica Hills,2616,2025-06,Drop-off
+258,Queens,Woodhaven,2602,2025-06,Drop-off
+26,Brooklyn,Borough Park,2539,2025-06,Drop-off
+69,Bronx,East Concourse/Concourse Village,2533,2025-06,Drop-off
+85,Brooklyn,Erasmus,2528,2025-06,Drop-off
+55,Brooklyn,Coney Island,2479,2025-06,Drop-off
+106,Brooklyn,Gowanus,2426,2025-06,Drop-off
+219,Queens,Springfield Gardens South,2419,2025-06,Drop-off
+196,Queens,Rego Park,2385,2025-06,Drop-off
+257,Brooklyn,Windsor Terrace,2333,2025-06,Drop-off
+63,Brooklyn,Cypress Hills,2298,2025-06,Drop-off
+215,Queens,South Jamaica,2272,2025-06,Drop-off
+202,Manhattan,Roosevelt Island,2261,2025-06,Drop-off
+134,Queens,Kew Gardens,2249,2025-06,Drop-off
+220,Bronx,Spuyten Duyvil/Kingsbridge,2127,2025-06,Drop-off
+155,Brooklyn,Marine Park/Mill Basin,2104,2025-06,Drop-off
+83,Queens,Elmhurst/Maspeth,2059,2025-06,Drop-off
+160,Queens,Middle Village,1985,2025-06,Drop-off
+159,Bronx,Melrose South,1978,2025-06,Drop-off
+191,Queens,Queens Village,1974,2025-06,Drop-off
+133,Brooklyn,Kensington,1948,2025-06,Drop-off
+165,Brooklyn,Midwood,1946,2025-06,Drop-off
+218,Queens,Springfield Gardens North,1902,2025-06,Drop-off
+227,Brooklyn,Sunset Park East,1876,2025-06,Drop-off
+77,Brooklyn,East New York/Pennsylvania Avenue,1874,2025-06,Drop-off
+22,Brooklyn,Bensonhurst West,1835,2025-06,Drop-off
+213,Bronx,Soundview/Castle Hill,1762,2025-06,Drop-off
+217,Brooklyn,South Williamsburg,1752,2025-06,Drop-off
+119,Bronx,Highbridge,1746,2025-06,Drop-off
+51,Bronx,Co-Op City,1709,2025-06,Drop-off
+254,Bronx,Williamsbridge/Olinville,1708,2025-06,Drop-off
+210,Brooklyn,Sheepshead Bay,1684,2025-06,Drop-off
+173,Queens,North Corona,1674,2025-06,Drop-off
+169,Bronx,Mount Hope,1662,2025-06,Drop-off
+121,Queens,Hillcrest/Pomonok,1657,2025-06,Drop-off
+235,Bronx,University Heights/Morris Heights,1651,2025-06,Drop-off
+135,Queens,Kew Gardens Hills,1622,2025-06,Drop-off
+200,Bronx,Riverdale/North Riverdale/Fieldston,1605,2025-06,Drop-off
+102,Queens,Glendale,1603,2025-06,Drop-off
+18,Bronx,Bedford Park,1577,2025-06,Drop-off
+174,Bronx,Norwood,1568,2025-06,Drop-off
+124,Queens,Howard Beach,1545,2025-06,Drop-off
+241,Bronx,Van Cortlandt Village,1542,2025-06,Drop-off
+242,Bronx,Van Nest/Morris Park,1518,2025-06,Drop-off
+78,Bronx,East Tremont,1506,2025-06,Drop-off
+123,Brooklyn,Homecrest,1428,2025-06,Drop-off
+208,Bronx,Schuylerville/Edgewater Park,1418,2025-06,Drop-off
+131,Queens,Jamaica Estates,1408,2025-06,Drop-off
+167,Bronx,Morrisania/Melrose,1401,2025-06,Drop-off
+21,Brooklyn,Bensonhurst East,1375,2025-06,Drop-off
+16,Queens,Bayside,1369,2025-06,Drop-off
+38,Queens,Cambria Heights,1335,2025-06,Drop-off
+139,Queens,Laurelton,1314,2025-06,Drop-off
+53,Queens,College Point,1311,2025-06,Drop-off
+185,Bronx,Pelham Parkway,1294,2025-06,Drop-off
+182,Bronx,Parkchester,1282,2025-06,Drop-off
+86,Queens,Far Rockaway,1263,2025-06,Drop-off
+203,Queens,Rosedale,1260,2025-06,Drop-off
+29,Brooklyn,Brighton Beach,1255,2025-06,Drop-off
+180,Queens,Ozone Park,1231,2025-06,Drop-off
+252,Queens,Whitestone,1211,2025-06,Drop-off
+171,Queens,Murray Hill-Queens,1185,2025-06,Drop-off
+20,Bronx,Belmont,1169,2025-06,Drop-off
+149,Brooklyn,Madison,1159,2025-06,Drop-off
+126,Bronx,Hunts Point,1150,2025-06,Drop-off
+67,Brooklyn,Dyker Heights,1136,2025-06,Drop-off
+47,Bronx,Claremont/Bathgate,1131,2025-06,Drop-off
+54,Brooklyn,Columbia Street,1111,2025-06,Drop-off
+222,Brooklyn,Starrett City,1081,2025-06,Drop-off
+136,Bronx,Kingsbridge Heights,1054,2025-06,Drop-off
+259,Bronx,Woodlawn/Wakefield,1051,2025-06,Drop-off
+250,Bronx,Westchester Village/Unionport,970,2025-06,Drop-off
+117,Queens,Hammels/Arverne,946,2025-06,Drop-off
+81,Bronx,Eastchester,941,2025-06,Drop-off
+212,Bronx,Soundview/Bruckner,926,2025-06,Drop-off
+98,Queens,Fresh Meadows,920,2025-06,Drop-off
+248,Bronx,West Farms/Bronx River,910,2025-06,Drop-off
+19,Queens,Bellerose,903,2025-06,Drop-off
+34,Brooklyn,Brooklyn Navy Yard,903,2025-06,Drop-off
+32,Bronx,Bronxdale,890,2025-06,Drop-off
+192,Queens,Queensboro Hill,887,2025-06,Drop-off
+190,Brooklyn,Prospect Park,867,2025-06,Drop-off
+108,Brooklyn,Gravesend,830,2025-06,Drop-off
+147,Bronx,Longwood,811,2025-06,Drop-off
+122,Queens,Hollis,755,2025-06,Drop-off
+60,Bronx,Crotona Park East,749,2025-06,Drop-off
+3,Bronx,Allerton/Pelham Gardens,742,2025-06,Drop-off
+9,Queens,Auburndale,714,2025-06,Drop-off
+150,Brooklyn,Manhattan Beach,714,2025-06,Drop-off
+194,Manhattan,Randalls Island,712,2025-06,Drop-off
+175,Queens,Oakland Gardens,696,2025-06,Drop-off
+94,Bronx,Fordham South,694,2025-06,Drop-off
+101,Queens,Glen Oaks,691,2025-06,Drop-off
+201,Queens,Rockaway Park,671,2025-06,Drop-off
+11,Brooklyn,Bath Beach,662,2025-06,Drop-off
+15,Queens,Bay Terrace/Fort Totten,662,2025-06,Drop-off
+64,Queens,Douglaston,661,2025-06,Drop-off
+128,Manhattan,Inwood Hill Park,649,2025-06,Drop-off
+73,Queens,East Flushing,623,2025-06,Drop-off
+178,Brooklyn,Ocean Parkway South,579,2025-06,Drop-off
+183,Bronx,Pelham Bay,513,2025-06,Drop-off
+154,Brooklyn,Marine Park/Floyd Bennett Field,485,2025-06,Drop-off
+31,Bronx,Bronx Park,418,2025-06,Drop-off
+120,Manhattan,Highbridge Park,415,2025-06,Drop-off
+153,Manhattan,Marble Hill,327,2025-06,Drop-off
+207,Queens,Saint Michaels Cemetery/Woodside,319,2025-06,Drop-off
+240,Bronx,Van Cortlandt Park,305,2025-06,Drop-off
+96,Queens,Forest Park/Highland Park,271,2025-06,Drop-off
+46,Bronx,City Island,188,2025-06,Drop-off
+57,Queens,Corona,181,2025-06,Drop-off
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,169,2025-06,Drop-off
+58,Bronx,Country Club,167,2025-06,Drop-off
+184,Bronx,Pelham Bay Park,152,2025-06,Drop-off
+6,Staten Island,Arrochar/Fort Wadsworth,150,2025-06,Drop-off
+214,Staten Island,South Beach/Dongan Hills,143,2025-06,Drop-off
+221,Staten Island,Stapleton,142,2025-06,Drop-off
+8,Queens,Astoria Park,136,2025-06,Drop-off
+118,Staten Island,Heartland Village/Todt Hill,107,2025-06,Drop-off
+253,Queens,Willets Point,94,2025-06,Drop-off
+206,Staten Island,Saint George/New Brighton,89,2025-06,Drop-off
+23,Staten Island,Bloomfield/Emerson Hill,88,2025-06,Drop-off
+172,Staten Island,New Dorp/Midland Beach,73,2025-06,Drop-off
+59,Bronx,Crotona Park,72,2025-06,Drop-off
+251,Staten Island,Westerleigh,63,2025-06,Drop-off
+245,Staten Island,West Brighton,60,2025-06,Drop-off
+30,Queens,Broad Channel,59,2025-06,Drop-off
+115,Staten Island,Grymes Hill/Clifton,58,2025-06,Drop-off
+111,Brooklyn,Green-Wood Cemetery,54,2025-06,Drop-off
+156,Staten Island,Mariners Harbor,49,2025-06,Drop-off
+109,Staten Island,Great Kills,47,2025-06,Drop-off
+84,Staten Island,Eltingville/Annadale/Prince's Bay,38,2025-06,Drop-off
+176,Staten Island,Oakwood,36,2025-06,Drop-off
+187,Staten Island,Port Richmond,33,2025-06,Drop-off
+44,Staten Island,Charleston/Tottenville,25,2025-06,Drop-off
+204,Staten Island,Rossville/Woodrow,22,2025-06,Drop-off
+5,Staten Island,Arden Heights,16,2025-06,Drop-off
+2,Queens,Jamaica Bay,12,2025-06,Drop-off
+99,Staten Island,Freshkills Park,1,2025-06,Drop-off
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,1,2025-06,Drop-off
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-06,Drop-off
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,0,2025-06,Drop-off
+110,Staten Island,Great Kills Park,0,2025-06,Drop-off
+199,Bronx,Rikers Island,0,2025-06,Drop-off

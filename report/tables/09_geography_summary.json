@@ -1,0 +1,42 @@
+{
+  "study_start": "2025-05-01",
+  "study_end": "2025-06-30",
+  "release_rows": 8781950,
+  "missing_pickup_time": 0,
+  "pickup_outside_study_period": 21,
+  "ineligible_spatial_inside_period": 0,
+  "spatial_cohort": 8781929,
+  "spatial_mask_checked": true,
+  "mapped_zones": 263,
+  "both_endpoints_mapped": 8715904,
+  "at_least_one_unmapped_endpoint": 66025,
+  "same_zone_trips": 387597,
+  "distinct_zone_trips": 8328307,
+  "directed_distinct_zone_pairs": 45190,
+  "pickup_top_10_share_of_mapped": 0.335257202929199,
+  "dropoff_top_10_share_of_mapped": 0.2957878619485549,
+  "software": {
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "geopandas": "1.2.1",
+    "plotly": "6.9.0",
+    "streamlit": "1.68.0",
+    "matplotlib": "3.11.2"
+  },
+  "verified_inputs": {
+    "yellow_taxi_core_v1_2025-05.parquet": {
+      "rows": 4527573,
+      "sha256": "42b015256e9ef65aa3f702f204206bf6f48b2283edf5766ded48ed90195d2eb0"
+    },
+    "yellow_taxi_core_v1_2025-06.parquet": {
+      "rows": 4254377,
+      "sha256": "267c52a7c5db59024369f3c4d6dc2f88ddc91f12bc82ddd718d48172c61c7997"
+    },
+    "taxi_zone_lookup.csv": {
+      "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    },
+    "taxi_zones.zip": {
+      "sha256": "f6d711917bb4340f8f644d5366c51665489eb2d426dd1a4a55677721ae5adf17"
+    }
+  }
+}

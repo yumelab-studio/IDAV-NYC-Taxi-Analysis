@@ -3,3 +3,4 @@ pyarrow>=16
 plotly>=6,<7
 streamlit>=1.51,<2
 geopandas>=1,<2
+matplotlib>=3.9,<4

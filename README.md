@@ -63,7 +63,7 @@ Clone the repository, open a terminal in the project directory, and install the 
 pip install -r requirements.txt
 ```
 
-Data preparation and dashboard execution instructions will be added as development progresses.
+Data preparation is documented in the team handoff; the completed RQ2 notebook and dashboard are documented in [the geography guide](geography/README.md).
 
 ## Reusable fare, tipping and outlier figures
 
@@ -85,45 +85,22 @@ The five verified, aggregated RQ4/RQ5 figure inputs are committed under `report/
 
 Individual names and the final contribution statement will be completed for the team submission.
 
-## Geographic analysis and dashboard
+## Geographic analysis and dashboard (Part C)
 
-**Important distinction:** The January–February **2024** records below are a self-contained geography *demonstration*. They are **not** the May–June **2025** research dataset or final geographic results. Recompute geographic findings with the shared v1.0 files before integrating them into the final report.
+The geographic analysis uses the **same shared v1.0 May–June 2025 release** as the other workstreams. Its full dashboard has shared main filters and jump links for Zones & maps, Routes & flows, and Data & downloads. Endpoint maps, route connections, both top-ten rankings, borough flows and supporting data remain visible and accessible. It includes pickup/drop-off maps and rankings, directed zone-to-zone connections, borough flows, coverage checks, downloadable tables and a Streamlit dashboard with date, pickup-hour, weekday/weekend and area filters.
 
-The dashboard maps pickup and drop-off counts by TLC taxi zone and ranks the busiest zones. Filter by pickup date, pickup hour, or borough. Both map views use New York local pickup time so the same time filters apply to the same group of trips. The dashboard reports endpoints without a mapped zone separately.
-
-Open **Zone-to-zone routes** to rank directed pickup-to-drop-off pairs by trip count. That view shares the pickup date and hour filters and has separate borough filters for each endpoint. Enable **Include trips within one zone** to add trips whose endpoints have the same zone ID.
-
-### Setup and demo data
-
-Use Python 3.11 or newer. From the repository root, install the project and dashboard dependencies.
+From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt -r geography/requirements.txt
-```
-
-Save the following files in `geography/data/`. Keep `taxi_zones.zip` intact.
-
-| File | Use |
-| --- | --- |
-| [`taxi_zones.zip`](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip) | TLC zone boundaries, required for all runs |
-| [`taxi_zone_lookup.csv`](https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv) | TLC zone names and boroughs, required for all runs |
-| [`yellow_tripdata_2024-01.parquet`](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet) | January 2024 yellow taxi records for the demo |
-| [`yellow_tripdata_2024-02.parquet`](https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet) | February 2024 yellow taxi records for the demo |
-
-Start the demo dashboard from the repository root.
-
-```bash
 python -m streamlit run geography/dashboard.py
 ```
 
-### Run with the team's cleaned trips
+Place the shared release under `data/v1/`, preserving its `data/`, `reference/` and `docs/` folders. The [geography guide](geography/README.md) gives the download link, exact layout, custom-input options and methods. Large inputs stay Git-ignored.
 
-For the final analysis, download or mount **both** v1.0 Parquet files from the shared Drive folder into your local, Git-ignored `data/` directory. Pass both file paths after `--` so the geographic app uses the **May–June 2025** project period.
+- [Executable RQ2 notebook](geography/geographic_analysis.ipynb)
+- [Geographic report section](report/IDAV_geographic_analysis_report.md)
+- [Part C presentation notes, Bosnian](report/C_PREZENTACIJA_BILJESKE.md)
+- Aggregated results: `report/tables/09_*`; four interactive/static figures: `report/figures/09_rq2_figure_*`
 
-```bash
-python -m streamlit run geography/dashboard.py -- "data/yellow_taxi_core_v1_2025-05.parquet" "data/yellow_taxi_core_v1_2025-06.parquet"
-```
-
-The input needs a pickup timestamp, pickup zone ID, and drop-off zone ID. The [geography guide](geography/README.md) lists the accepted column names and explains the methods, limitations, and demo results.
-
-Open the [geographic analysis notebook](geography/geographic_analysis.ipynb) in Jupyter for the maps, zone and route rankings, and coverage checks. Set the trip paths and study dates in the first code cell to reproduce the analysis for the team sample.
+Reproduce the report artifacts with `python -m geography.project_analysis --png`. Run the cohort and UI checks with `python -m unittest geography.test_geography -v`. No map API key is needed. The old January–February 2024 example is accessible only with `--demo` and is excluded from project findings.
