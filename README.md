@@ -1,5 +1,19 @@
 ![NYC Yellow Taxi | Time, fares and pickup patterns in New York City, May and June 2025](images/overview/banner.png)
 
+<table>
+  <tr>
+    <td width="150" align="center">
+      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img src="images/overview/report-cover.png" width="130" alt="Open the NYC Yellow Taxi PDF report"></a>
+    </td>
+    <td valign="middle">
+      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img alt="Read the 14-page report" src="images/overview/report.svg"></a>
+      <h2><a href="report/IDAV_NYC_Yellow_Taxi.pdf">Project overview · PDF ↗</a></h2>
+      <p><strong>Start here for the full study.</strong> The report walks through all five research questions, from data cleaning to the maps, findings and limitations.</p>
+      <p><a href="report/IDAV_NYC_Yellow_Taxi.pdf"><strong>Open the 14-page report</strong></a> &nbsp; · &nbsp; <a href="#nyc-yellow-taxi">Explore the README ↓</a></p>
+    </td>
+  </tr>
+</table>
+
 <h1 align="center">NYC Yellow Taxi</h1>
 
 <p align="center">
@@ -9,7 +23,6 @@
 </p>
 
 <p align="center">
-  <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img alt="Read the 14-page report" src="images/overview/report.svg"></a>
   <a href="#run-locally"><img alt="Python 3.12" src="images/overview/python.svg"></a>
   <a href="#dashboard"><img alt="Streamlit dashboard" src="images/overview/app.svg"></a>
   <a href="#data-and-methods"><img alt="NYC TLC data" src="images/overview/data.svg"></a>
@@ -17,7 +30,6 @@
 </p>
 
 <p align="center">
-  <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><b>Read the study</b></a> ·
   <a href="notebooks/09_integrated_study.ipynb">Open notebook 09</a> ·
   <a href="#dashboard">Dashboard</a> ·
   <a href="#data-and-methods">Methods</a> ·
