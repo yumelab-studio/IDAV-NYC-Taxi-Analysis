@@ -6,7 +6,7 @@ Can a similar-distance ride take twice as long at a different hour? And does the
 
 We reconstructed the two [NYC TLC](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) Yellow Taxi files from the public source with the cleaning logic in this repository. Of 8,914,805 rows, the sequential screen removed 132,855 for nonpositive duration. Financial and quality summaries use both source months (8,781,950 retained records). For the temporal and geographic questions, 21 pickup timestamps outside the period leave **8,781,929** observations from May 1 through June 30, NYC local time. Motion checks leave 8,504,206.
 
-Verification against main at 240b662 used a separate reconstruction. The 14 committed CSVs from notebooks 04, 05, 07 and 08 were compared with regenerated tables. All values agreed to absolute tolerance 1e-9. Only Shapiro–Wilk diagnostics showed tiny numerical differences. The original Drive Parquet files were unavailable for byte comparison. For this replay only, 04 and 05 used the newly built fingerprints in an isolated working copy. The original checks in Git are unchanged. Notebook 06 remains a Drive publishing step. The local reconstruction is not a new team release.
+The local replay uses source hashes and a fresh processing manifest. All nine notebooks executed and all 26 published tables matched within 1e−8 absolute numerical tolerance. This validates reported aggregates. Parquet encodings can differ from the original Drive release.
 
 ## RQ1 and RQ3 | Timing matters more than the daily total
 
@@ -39,6 +39,10 @@ Of 5,283,623 eligible card records, 4,943,107 have positive tips (93.56%). The m
 
 1,133,742 retained records have one or more review flags. Of 5,763,400 per-mile references, 447 cash records in the ≥40 mile stratum lack a 1,000-observation reference. Among 5,762,953 classified records the 1.5 IQR rule flags 307,723 (5.34%), including 87,258 beyond 3 IQR (1.51%). May and June rates were 5.70% and 4.94%. The monthly flag bar chart uses all retained records, so those percentages differ.
 
+## Matched comparison
+
+Of 2,147 early and 26,624 later weekday standard-rate card trips in [2,3) miles, 619 and 1,752 remain in 73 qualifying groups across 52 directed zone pairs. We calculated later minus earlier medians per pair and quarter-mile band, then took the unweighted median across groups. The time gap is +10.82 minutes and the fare gap is +$6.30. Coverage is selective. All [five matching rules](tables/11_matching_checks.csv) give positive median differences. The groups share zones and times, so these counts are descriptive.
+
 ## How to verify
 
-Use the root README for setup. The local builder verifies raw hashes and counts. Run geography/study.py, then src/robustness.py and src/zone_sensitivity.py, then src/story_figure.py. The integrated notebook can run these in order. The review scripts write only aggregate outputs into the project. For the original financial notebooks use the exact 03 candidates. For the original time notebooks use data/v1. Review changes before publishing a new release.
+Follow the [replay instructions](../README.md#reproduce-the-study). The default integrated notebook uses published summaries. The independent replay uses the four TLC inputs and re-creates the tables before running the integrated notebook. For original Drive handoff details see [the v1 notes](TEAM_DATASET_HANDOFF_v1.md).

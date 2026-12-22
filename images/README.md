@@ -86,6 +86,12 @@ All times are local to New York. Open a PNG for the full resolution. To explore 
 
 [![Zone sensitivity](10_zone_sensitivity.png)](10_zone_sensitivity.png)
 
+## Same endpoints, similar distances
+
+[![Time and fare gaps across 73 matched groups](11_matched_routes.png)](../report/tables/11_matched_routes.csv)
+
+[Compare hours](overview/compare.png) · [Explore groups](overview/matched.png) · [Sensitivity checks](../report/tables/11_matching_checks.csv)
+
 ## Rebuild the charts
 
 From the project root with the project environment active, install the optional browser dependency for exporting PNGs. These commands rebuild the twelve RQ1, RQ3, RQ4 and RQ5 charts, the five HTML files and the two cross-question figures. The static zone map uses the counts in [09_zones.csv](../report/tables/09_zones.csv) and TLC polygons.
@@ -95,6 +101,8 @@ python -m pip install playwright
 python -m playwright install chromium
 python src/export_charts.py
 python src/story_figure.py
+# Requires v1 and the published 09 zone table
+python src/matched_routes.py
 ```
 
 The [geographic study](../geography/study.py) reads the full v1 inputs. Use the [integrated app](../dashboard/app.py) for interactive zone filters.

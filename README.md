@@ -58,6 +58,8 @@ The routes may differ. To see whether payment type alone explains the pattern, w
 
 </details>
 
+**Would the gap survive matching the pickup and drop-off zones?** [See the 73 comparisons](#matched-routes) · [Reproduce all nine notebooks](#reproduce-the-study)
+
 ## Explore the study
 
 <p align="center"><a href="#demand"><img width="19%" src="images/overview/stop1.svg" alt="1. Demand"></a><a href="#zones"><img width="19%" src="images/overview/stop2.svg" alt="2. Zones"></a><a href="#speed"><img width="19%" src="images/overview/stop3.svg" alt="3. Speed"></a><a href="#fares"><img width="19%" src="images/overview/stop4.svg" alt="4. Fares"></a><a href="#quality"><img width="19%" src="images/overview/stop5.svg" alt="5. Quality"></a></p>
@@ -76,16 +78,24 @@ The routes may differ. To see whether payment type alone explains the pattern, w
 
 **[Launch on your computer](#run-locally)** · [Dashboard code](dashboard/app.py) · [Full chart gallery](images/README.md)
 
+### Compare hours and matched routes
+
+[![Two selectable hours, payment method, day type, distance slider and endpoint selectors](images/overview/compare.png)](images/overview/compare.png)
+
+**Compare hours** lets you choose two hours and download the hourly medians. Without local trip files, it uses the published weekday, standard-rate cohort from 2 to under 3 miles. With v1, select day type, distance and either endpoint. A blank hour means no eligible observations. Sparse cells get a warning.
+
+**Matched routes** asks a narrower question. The two hours stay fixed, and you can pick an origin to see which comparable groups remain. [Read the result](#matched-routes) or [open the screen preview](images/overview/matched.png).
+
 ### Try the analysis yourself
 
 | In the app | Action | What to look for |
 | --- | --- | --- |
 | Overview | Switch from credit card to cash. | Does the 11 am fare still exceed the 5 am fare? |
-| RQ1 | Compare midnight and 08:00. | The higher line switches from weekends to weekdays. |
-| RQ2 | Select all dates and areas, then switch from pickup to drop-off. | Compare the top zone for each endpoint. |
+| RQ1 | Set the hour to midnight and 08:00, then switch day type. | The higher line switches from weekends to weekdays. |
+| RQ2 | Switch the ranking rule, then try the endpoint map. | The full-period ranking responds to the rule. Time filters apply to the map and routes. |
 | RQ3 | Compare the speed and duration curves. | Shorter distances during the day can hide slower travel. |
 | RQ4 | Hover over the first fare-per-mile point. | The distance floor leaves only records of exactly half a mile in that bin. |
-| RQ5 | Compare the monthly bars and the heatmap. | Check the denominator before comparing percentages. |
+| RQ5 | Try 10 USD per mile on card, first at 2–3 miles and then at 5–8. | Only the second group flags the fare at 1.5 IQR. |
 
 <details>
 <summary>Map challenge · Can you reproduce the weekend morning count?</summary>
@@ -118,6 +128,8 @@ At midnight, weekends average **2.46 times** as many pickups as weekdays. By 08:
 | 18:00 | 10,805 | 8,834 |
 
 There were 43 weekdays and 18 weekend days. We divided each hourly total by the number of days of its type. A Saturday 00:15 pickup belongs to Saturday, even if the passenger thinks of it as Friday night.
+
+The full-period daily average hides changes in direction. In the [eight complete Monday–Sunday weeks](report/tables/11_full_weeks.csv), weekdays averaged more trips in three weeks and weekends led in five. We left the two partial weeks out of this check only. This descriptive check does not make consecutive days independent.
 
 ### The busiest hour of the week
 
@@ -307,6 +319,38 @@ Each count here includes only motion-eligible records. The RQ1 profile uses the 
 
 The two receipts at the top are points on these curves. At 18:00, when pickups peak, the same card cohort has a median duration of 17.47 minutes and a median fare of $17.00. Both are below their 11:00 values.
 
+### Matched routes
+
+The 05:00 and 11:00 receipts could describe trips in different parts of New York. We returned to the same standard-rate weekday card sample and grouped rides by **pickup zone, drop-off zone and quarter-mile band**. The direction matters. Each band includes its lower edge. We required at least five records at each hour and mapped endpoints.
+
+[![All 73 matched groups are above zero for both time and fare differences](images/11_matched_routes.png)](report/tables/11_matched_routes.csv)
+
+For example, from **Clinton East to Lenox Hill East**, trips of 2.25 to under 2.50 miles took a median 12.75 minutes at 05:00 and 27.80 at 11:00. Median meter fares were $14.90 and $24.00. There were 14 early and eight later records.
+
+| What is being compared? | Early records | Later records | Time gap | Fare gap |
+| --- | ---: | ---: | ---: | ---: |
+| Difference between the two overall medians | 2,147 | 26,624 | +10.20 min | +$4.90 |
+| Median of 73 within-group differences | 619 | 1,752 | +10.82 min | +$6.30 |
+
+**All 73 groups across 52 directed zone pairs** had higher medians for both outcomes at 11:00. Each group gets one vote, so a busy route cannot dominate just by volume. Only 28.8% of the early trips and 6.6% of the later trips qualified. Matching changes both the population and weighting. The difference between $6.30 and $4.90 cannot be interpreted as a causal adjustment.
+
+<details>
+<summary><b>Would another matching rule change the conclusion?</b></summary>
+
+| Band in miles | Minimum per hour | Shared groups | Median time gap | Median fare gap |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.125 | 5 | 36 | +10.33 min | +$5.78 |
+| 0.25 | 3 | 180 | +10.78 min | +$6.30 |
+| 0.25 | 5 | 73 | +10.82 min | +$6.30 |
+| 0.25 | 10 | 12 | +12.83 min | +$7.53 |
+| 0.50 | 5 | 96 | +10.73 min | +$5.95 |
+
+All five specifications retain positive median differences. Some individual comparisons change direction under wider bands or lower minimum counts. A zone pair cannot identify the exact street path, weather or passenger mix.
+
+</details>
+
+[Group medians](report/tables/11_matched_routes.csv) · [Sensitivity table](report/tables/11_matching_checks.csv) · [Selection and matching code](src/matched_routes.py)
+
 ### A typical fare and a typical mile
 
 [![Median metered fare by distance for cash and credit card payments](images/04_rq4_figure_01_median_metered_fare.png)](images/04_rq4_figure_01_median_metered_fare.png)
@@ -436,11 +480,17 @@ The 87,258 records beyond the wider fences are already included in the 307,723. 
 
 We can say more confidently **when** the evening pickup peak occurs than **which zone** leads in unique rides. Counting decisions matter most when the gap between competitors is small.
 
+### What could someone do with these results?
+
+- **Passengers** can compare typical travel times for their planned hour and distance. The meter fare excludes extras and tips.
+- **Dispatchers** could test weekend overnight staffing separately from weekday morning coverage. Served trips alone cannot tell us how many requests went unanswered.
+- **City analysts** could investigate the zones with persistent midday slowdowns using independent street-speed measurements before recommending a traffic intervention.
+
 ### Limits and next questions
 
 - **Coverage.** These records capture served Yellow Taxi trips. Requests that never became rides and trips by other services are missing.
 - **Time.** Two months cannot represent a full year. A seasonal comparison would need the same windows across several years.
-- **Location.** The data give endpoints. A future comparison could hold both zones constant and examine travel times for the same directed pair by hour.
+- **Location.** The data give endpoints. The matched groups hold both zones constant. A future study could use street-level routes or compare the same pairs across seasons.
 - **Measurement.** Waiting is part of elapsed time. Cash tips are missing. A repeated key is evidence worth checking, but it cannot identify a unique ride with certainty.
 
 ---
@@ -508,7 +558,7 @@ The [geography module](geography/study.py) produces the May–June 2025 maps and
 
 ### Verification
 
-We reconstructed the public inputs and compared 14 summary tables against the team outputs. Only Shapiro–Wilk diagnostics differed, by less than one billionth. That check verifies the reported values. The original Drive files were unavailable for a byte-level comparison.
+A clean replay executed notebooks 01–09 and compared all 26 published CSV tables against freshly generated results. Numeric values agreed within absolute tolerance 1e−8. The replay used four locally cached TLC inputs with verified SHA-256 fingerprints. This checks the analysis independently of the original Drive Parquet encoding.
 
 [Read the verification notes](report/STUDY_NOTES.md) · [Review the repeated-key check](src/zone_sensitivity.py) · [Inspect the daily comparisons](src/robustness.py)
 
@@ -542,7 +592,20 @@ The overview, summary plots and route tables work from a clean clone. For the in
 
 ### Reproduce the study
 
-With the environment active, launch Jupyter from the repository root.
+**Full replay from TLC inputs** · After installing the requirements, close Streamlit or open a second terminal at the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe src/reproduce.py
+```
+
+On macOS or Linux use `.venv/bin/python src/reproduce.py`. The [runner](src/reproduce.py) builds a separate `data/reproduction/` directory. It checks the four source hashes, runs copies of 01–08, regenerates geography, sensitivity and matching tables, checks 26 reference CSVs, then executes 09. Executed notebooks go in `data/reproduction/notebooks/`. The fresh dashboard runs with `python -m streamlit run data/reproduction/dashboard/app.py` in an active environment. It uses its own v1 data.
+
+- Allow several GB of RAM and disk space. Use a new destination for another run, for example `--out data/replay2`. The runner refuses to overwrite an existing directory.
+- For offline inputs, add `--raw-dir PATH` pointing to one folder containing the two original Parquet files, the lookup CSV and the zipped polygons, with their original names. The optional dictionary stays linked online.
+- Copies execute from the replay root using fresh IPython processes. The runner skips package installs and Drive transfers, and validates newly encoded candidate files against the fresh 03 manifest. Original Drive hashes stay in the source notebooks.
+- From an active environment run `python tests/test_matches.py` for matching checks and `python tests/dashboard_smoke.py` for app interactions. Full map tests require v1 at the app root.
+
+**Quick notebook tour** · With the environment active, launch Jupyter from the repository root.
 
 ```bash
 python -m jupyter notebook notebooks/09_integrated_study.ipynb
