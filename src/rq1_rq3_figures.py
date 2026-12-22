@@ -50,7 +50,7 @@ def _hour_lines(table, column, hover, title, yaxis):
         part = table[table['day_type'] == day_type].sort_values('pickup_hour')
         fig.add_trace(go.Scatter(
             x=part['pickup_hour'], y=part[column], name=day_type,
-            mode='lines+markers', line={'color': DAY_COLORS[day_type], 'width': 2.5},
+            mode='lines+markers', line={'color': DAY_COLORS[day_type], 'width': 2.5, 'dash': 'solid' if day_type == 'Weekday' else 'dash'},
             marker={'size': 7}, hovertemplate=hover,
         ))
     _polish(fig, title, 'Pickup hour (0-23)', yaxis)
@@ -119,7 +119,7 @@ def plot_duration_by_hour(source):
     """RQ3.2: median duration of trips of 2 to 3 miles per hour."""
     table = _table(source, ['day_type', 'pickup_hour', 'median_duration_min'])
     return _hour_lines(table, 'median_duration_min', '%{y:.1f} min',
-                       'RQ3.2 | Median duration of a 2 to 3 mile trip by pickup hour',
+                       'RQ3.2 | Median duration by pickup hour, 2 to under 3 miles',
                        'Median duration (minutes)')
 
 

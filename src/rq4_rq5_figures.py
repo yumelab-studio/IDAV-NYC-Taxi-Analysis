@@ -48,12 +48,12 @@ def _table(source: Table, columns: set[str]) -> pd.DataFrame:
 
 def _polish(fig: go.Figure, title: str, xaxis: str, yaxis: str, *, height: int = 540) -> go.Figure:
     fig.update_layout(
-        title={'text': title, 'x': 0.02, 'font': {'size': 21, 'color': '#102B37'}},
+        title={'text': title, 'x': 0.02, 'font': {'size': 20, 'color': '#102B37'}},
         font={'family': 'Arial, sans-serif', 'size': 13, 'color': '#102B37'},
         paper_bgcolor='white', plot_bgcolor='white',
         hovermode='closest', height=height,
         margin={'l': 90, 'r': 40, 't': 100, 'b': 95},
-        legend={'orientation': 'h', 'y': 1.11, 'x': 0.0},
+        legend={'orientation': 'h', 'y': 1.10, 'x': 0.0},
     )
     fig.update_xaxes(title=xaxis, gridcolor='#E5EAF0', zeroline=False)
     fig.update_yaxes(title=yaxis, gridcolor='#E5EAF0', zeroline=False)
@@ -65,6 +65,10 @@ def _distance_lines(source: Table, field: str, title: str, yaxis: str,
     required = {'payment_type','distance_bin_miles','n',f'median_{field}',f'q25_{field}',f'q75_{field}'}
     frame = _table(source, required)
     fig = go.Figure()
+    display_bins = {'40+': '>40'}
+    if field == 'metered_usd_per_mile':
+        display_bins['0-0.5'] = '0.5 only'
+    labels = [display_bins.get(key, key) for key in RQ4_DISTANCE_BINS]
     for payment in ('Credit card', 'Cash'):
         group = frame.loc[
             frame['payment_type'].eq(payment) &
@@ -77,10 +81,10 @@ def _distance_lines(source: Table, field: str, title: str, yaxis: str,
         if group.empty:
             continue
         fig.add_trace(go.Scatter(
-            x=group['distance_bin_miles'], y=group[f'median_{field}'],
+            x=group['distance_bin_miles'].replace(display_bins), y=group[f'median_{field}'],
             customdata=group[[f'q25_{field}', f'q75_{field}', 'n']].to_numpy(),
             mode='lines+markers', name=payment,
-            line={'color': PAYMENT_COLORS[payment], 'width': 3},
+            line={'color': PAYMENT_COLORS[payment], 'width': 3, 'dash': 'solid' if payment == 'Credit card' else 'dash'},
             marker={'size': 8},
             hovertemplate=(
                 '%{fullData.name}<br>Distance: %{x} mi<br>Median: $%{y:.2f}'
@@ -89,7 +93,8 @@ def _distance_lines(source: Table, field: str, title: str, yaxis: str,
             ),
         ))
     _polish(fig, title, 'Recorded trip distance (miles, binned)', yaxis)
-    fig.update_xaxes(categoryorder='array', categoryarray=RQ4_DISTANCE_BINS)
+    fig.update_xaxes(type='category', categoryorder='array', categoryarray=labels)
+    fig.update_layout(hovermode='x unified')
     return fig
 
 
@@ -121,10 +126,10 @@ def plot_recorded_card_tips_heatmap(source: Table, min_cell_n: int = 100) -> go.
             if count >= min_cell_n:
                 z[i, h] = float(r.positive_card_tip_share_pct)
     fig = go.Figure(go.Heatmap(
-        x=list(range(24)), y=RQ4_DISTANCE_BINS, z=z, customdata=n,
-        zmin=0, zmax=100,
+        x=list(range(24)), y=[*RQ4_DISTANCE_BINS[:-1], '>40'], z=z, customdata=n,
+        zmin=60, zmax=100, xgap=1, ygap=1,
         colorscale=[[0,'#ECF4F4'],[0.5,'#8EC5C3'],[1,'#005456']],
-        colorbar={'title':'Recorded card tips (%)'}, hoverongaps=False,
+        colorbar={'title':'Positive tips (%)'}, hoverongaps=False,
         hovertemplate=(
             'Distance: %{y} mi<br>Pickup hour: %{x}:00<br>'
             'Positive recorded tip: %{z:.1f}%<br>'
@@ -134,7 +139,8 @@ def plot_recorded_card_tips_heatmap(source: Table, min_cell_n: int = 100) -> go.
     _polish(fig, 'RQ4.3 | Recorded positive card tips by hour and distance',
             'Pickup hour (0-23)', 'Trip distance (miles)', height=540)
     fig.update_layout(showlegend=False)
-    fig.update_xaxes(dtick=2)
+    fig.update_xaxes(dtick=2, showgrid=False)
+    fig.update_yaxes(type='category', autorange='reversed', showgrid=False)
     return fig
 
 
@@ -182,16 +188,17 @@ def plot_iqr_outliers_by_hour_distance(source: Table, min_cell_n: int = 100) -> 
                 z[i,h]=float(r.outlier_1_5_pct)
     fig=go.Figure(go.Heatmap(
         x=list(range(24)),y=RQ5_DISTANCE_BINS,z=z,customdata=n,
-        colorscale='YlOrRd',colorbar={'title':'Outliers (%)'},hoverongaps=False,
+        zmin=0, zmax=16, xgap=1, ygap=1,
+        colorscale=[[0,'#ECF4F4'],[0.5,'#8EC5C3'],[1,'#005456']],colorbar={'title':'Outliers (%)'},hoverongaps=False,
         hovertemplate='Hour: %{x}:00<br>Distance: %{y} mi<br>Outliers: %{z:.2f}%<br>Eligible trips: %{customdata:,}<extra></extra>',
     ))
     _polish(fig, 'RQ5.2 | Fare-per-mile outliers by hour and distance',
             'Pickup hour (NYC local)', 'Trip distance (miles)', height=540)
-    fig.update_xaxes(dtick=2)
-    fig.update_yaxes(autorange='reversed')
+    fig.update_xaxes(dtick=2, showgrid=False)
+    fig.update_yaxes(type='category', autorange='reversed', showgrid=False)
     fig.update_layout(annotations=[dict(
-        x=0,y=-0.15,xref='paper',yref='paper',showarrow=False,
-        text='Card/cash trips; 1.5 x IQR by distance. Blank cells contain fewer than 100 eligible trips.',
+        x=0,y=-0.19,xref='paper',yref='paper',showarrow=False,
+        text=f'1.5 × IQR by payment and distance. Blank cells have fewer than {min_cell_n} records.',
         xanchor='left',font={'size':11,'color':'#68768A'},
     )])
     return fig

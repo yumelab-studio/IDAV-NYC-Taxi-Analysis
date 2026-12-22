@@ -2,14 +2,14 @@
 
 Working plan based on the team brief. Check the final instructor notice before submission.
 
-## Review before merge
+## Checks before the live presentation
 
-- [ ] Tyra — compare the shared v1 manifest against the two files used for the live demo. Keep the raw, retained, date-filtered and metric-specific counts distinct. Show the repeated-key sensitivity result next to the map. Confirm the final team names and actual contributions.
+- [ ] Tajra — compare the shared v1 manifest against the two files used for the live demo. Keep the raw, retained, date-filtered and metric-specific counts distinct. Show the repeated-key sensitivity result next to the map. Confirm the final team names and actual contributions.
 - [ ] Geography lead — check the two 2025 endpoint maps and the directed pair ranking. Try one date, a weekend, a morning window, a borough and a filter returning zero routes. Save full-period screenshots with visible scale, dates and units. Mark 2024 as a separate demo.
 - [ ] Time lead — check the day-level comparison, holiday exclusion and motion-only correlation. Use one consistent test label per table. Explain the distinction between per-trip medians and averages of daily medians.
 - [ ] All — test the integrated notebook and dashboard on the presentation machine, verify the exact files required for submission, and rehearse each other's sections.
 
-## Proposed PDF | 14 pages including title and references
+## Report outline | [14-page PDF](IDAV_NYC_Yellow_Taxi.pdf)
 
 Each figure needs an informative title, units, source, eligible count, one finding and one caveat. Use readable print exports rather than browser screenshots of code. Keep supporting diagnostics in the repository.
 

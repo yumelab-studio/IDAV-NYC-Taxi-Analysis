@@ -79,6 +79,6 @@ Five reusable Plotly functions are in `src/rq4_rq5_figures.py`. They consume the
 
 - The `docs/release_manifest_v1.json` stored with the Drive data is authoritative for checksums and source lineage.
 - Cleaning logic: `src/data_cleaning.py`; notebook sequence: `notebooks/01_...` through `06_shared_dataset_release_and_handoff.ipynb`.
-- Historical pre-release review: [DATA_CLEANING_POLICY_FOR_REVIEW.md](DATA_CLEANING_POLICY_FOR_REVIEW.md).
+- Historical pre-release review: [DATA_CLEANING_POLICY_FOR_REVIEW.md](archive/DATA_CLEANING_POLICY_FOR_REVIEW.md).
 - Keep the raw and processed Parquet files **out of Git**. Never replace a version-pinned v1 file in place; use `v2` and recompute downstream metrics if the cleaning policy changes.
-- Geographic analysis and dashboard, statistical testing and the team's final 12–15-page report remain collaborative tasks.
+- [Final report](IDAV_NYC_Yellow_Taxi.pdf) and [study notes](STUDY_NOTES.md) cover the geographic analysis, dashboard and statistical checks.

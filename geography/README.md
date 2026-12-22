@@ -1,5 +1,7 @@
 # NYC taxi zones and dashboard
 
+> **May–June 2025 study** · [Integrated dashboard](../dashboard/app.py) · [Setup](../README.md#run-locally). The instructions below describe the separate 2024 demonstration.
+
 Which TLC taxi zones recorded the most pickups and drop-offs? Which pickup-to-drop-off pairs carried the most trips, and how do the rankings change by pickup date and hour?
 
 ## Run the dashboard
