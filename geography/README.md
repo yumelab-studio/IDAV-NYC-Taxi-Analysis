@@ -1,12 +1,14 @@
-# Part C · NYC taxi geography and dashboard
+# NYC taxi geography and dashboard
 
-RQ2: Which taxi zones produce the most pickups and drop-offs, and what are the main flows between zones?
+[Integrated dashboard](../dashboard/app.py) · [Run the full study](../README.md#run-locally) · [Standalone dashboard](#start-the-dashboard)
+
+**RQ2** · Which TLC taxi zones recorded the most pickups and drop-offs? Which directed routes carried the most trips, and how did the rankings change by pickup date and hour?
 
 The default analysis and dashboard use the **shared v1.0 release for May–June 2025**. The January–February 2024 example is available only with `--demo` and is not part of the project results.
 
 ## Setup
 
-Use Python 3.11 or newer. Run these commands from the repository root:
+Use Python 3.12 for the shared project environment. Run these commands from the repository root.
 
 ```bash
 python -m venv .venv
@@ -88,13 +90,13 @@ For a command-line run:
 python -m geography.project_analysis --png
 ```
 
-This verifies checksums and monthly row counts, then writes:
+This command checks the team release manifest and monthly row counts before exporting the following files.
 
-- `report/IDAV_geographic_analysis_report.md`: English section ready for integration with A/B.
-- `report/C_PREZENTACIJA_BILJESKE.md`: short Bosnian speaking and demonstration notes.
-- `report/tables/09_*.csv` and `09_geography_summary.json`: zone, route, coverage, monthly and borough results plus input/software provenance.
-- `report/figures/09_rq2_figure_*.html`: four interactive report figures.
-- `report/figures/09_rq2_figure_*.png`: four static figures exported with Matplotlib.
+- The [geographic report](../report/IDAV_geographic_analysis_report.md) explains the RQ2 findings and limitations.
+- Six [detailed CSV tables](../report/tables/) cover zone totals, directed routes, morning routes, endpoint coverage, monthly totals and borough flows. The [summary](../report/tables/09_geography_summary.json) records inputs and software versions.
+- The [four geography figures](../report/figures/) each have an interactive HTML version and a static PNG version.
+
+The [integrated study](study.py) produces three additional tables, `09_zones.csv`, `09_routes.csv` and `09_airports.csv`. See the [Bosnian presentation notes](../report/C_PREZENTACIJA_BILJESKE.md) for a walkthrough of the standalone dashboard.
 
 HTML exports share the local `plotly.min.js`. Keep it beside the HTML files when copying them for offline viewing. PNG export uses Matplotlib and does not require Chrome, Kaleido or a map API key.
 

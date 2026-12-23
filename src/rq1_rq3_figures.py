@@ -14,9 +14,9 @@ import pandas as pd
 import plotly.graph_objects as go
 
 WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-DAY_COLORS = {'Weekday': '#1B7FBF', 'Weekend': '#D9772B'}
-PERIOD_COLORS = {'Night': '#5A4FB8', 'Midday': '#1E9E77'}
-TEXT = '#18263C'
+DAY_COLORS = {'Weekday': '#006E70', 'Weekend': '#AD4A18'}
+PERIOD_COLORS = {'Night': '#006E70', 'Midday': '#AD4A18'}
+TEXT = '#102B37'
 GRID = '#E5EAF0'
 
 
@@ -50,7 +50,7 @@ def _hour_lines(table, column, hover, title, yaxis):
         part = table[table['day_type'] == day_type].sort_values('pickup_hour')
         fig.add_trace(go.Scatter(
             x=part['pickup_hour'], y=part[column], name=day_type,
-            mode='lines+markers', line={'color': DAY_COLORS[day_type], 'width': 2.5},
+            mode='lines+markers', line={'color': DAY_COLORS[day_type], 'width': 2.5, 'dash': 'solid' if day_type == 'Weekday' else 'dash'},
             marker={'size': 7}, hovertemplate=hover,
         ))
     _polish(fig, title, 'Pickup hour (0-23)', yaxis)
@@ -75,7 +75,7 @@ def plot_weekday_hour_heatmap(source):
                        values='mean_trips_per_day').reindex(WEEKDAYS)
     fig = go.Figure(go.Heatmap(
         x=grid.columns, y=grid.index, z=grid.values, xgap=1, ygap=1,
-        colorscale=[[0, '#ECF4F4'], [0.5, '#8EC5C3'], [1, '#156A77']],
+        colorscale=[[0, '#ECF4F4'], [0.5, '#8EC5C3'], [1, '#005456']],
         colorbar={'title': 'Trips per hour'},
         hovertemplate='%{y}, %{x}:00<br>%{z:,.0f} trips on average<extra></extra>',
     ))
@@ -119,7 +119,7 @@ def plot_duration_by_hour(source):
     """RQ3.2: median duration of trips of 2 to 3 miles per hour."""
     table = _table(source, ['day_type', 'pickup_hour', 'median_duration_min'])
     return _hour_lines(table, 'median_duration_min', '%{y:.1f} min',
-                       'RQ3.2 | Median duration of a 2 to 3 mile trip by pickup hour',
+                       'RQ3.2 | Median duration by pickup hour, 2 to under 3 miles',
                        'Median duration (minutes)')
 
 

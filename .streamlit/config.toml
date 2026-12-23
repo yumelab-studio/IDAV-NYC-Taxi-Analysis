@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#006E70"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F5F3"
+textColor = "#102B37"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#102B37"
+secondaryBackgroundColor = "#21424E"
+primaryColor = "#FFCA32"
+textColor = "#FFFFFF"

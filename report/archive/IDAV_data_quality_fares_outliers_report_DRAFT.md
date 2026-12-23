@@ -1,7 +1,7 @@
 # NYC Yellow Taxi Trip Data — Data Quality, Fares, Tips & Outliers
 
 **IDAV · University of Sarajevo · Report sections (DRAFT)**  
-**Data period:** May–June 2025 · **Dataset status:** Candidate, pending team policy review.
+**Data period:** May–June 2025 · **Dataset status:** v1.0 source-month analysis. The original pre-release analysis used the same retained cohort.
 
 ## 1. Introduction
 
@@ -15,17 +15,17 @@ Two consecutive Yellow Taxi Parquet files (`yellow_tripdata_2025-05.parquet`, `y
 |---|---:|---:|---:|
 | Source records | 4,591,845 | 4,322,960 | **8,914,805** |
 | Structurally excluded | 64,272 | 68,583 | **132,855** |
-| Candidate retained | 4,527,573 | 4,254,377 | **8,781,950** |
+| Retained in v1.0 | 4,527,573 | 4,254,377 | **8,781,950** |
 
 ## 3. Structural validity and review flags
 
-The draft common-cleaning policy checks timestamps, strictly positive duration, recorded distance presence and negative distance, with a sequential, auditable exclusion log. All 132,855 excluded records in this run were associated with nonpositive duration (1.49% of source records). This is **not** a claim that no other possible errors exist. The candidate retained 98.51% of original trips.
+The v1.0 common-cleaning policy checks timestamps, strictly positive duration, recorded distance presence and negative distance, with a sequential, auditable exclusion log. All 132,855 excluded records in this run were associated with nonpositive duration (1.49% of source records). This is **not** a claim that no other possible errors exist. The candidate retained 98.51% of original trips.
 
 Retained review flags include 600,802 negative metered fares, 272,480 zero-distance records, 2,793 trips exceeding the 80 mph review threshold, 528 trips exceeding 150 miles, and 2,488 trips exceeding 360 minutes. Flags overlap; their sums are not unique record counts. Including IQR screens, **1,133,742 distinct candidate trips (12.91%)** have at least one review flag. These are not deleted by notebook 05. Flex Fare and disputed/no-charge records are retained for general data review but excluded from ordinary card/cash metered-fare reference groups.
 
 ## 4. RQ4 — Metered fares and cost per mile
 
-The conventional fare cohort includes positive, recorded metered fares and totals for card/cash transactions. **6,018,643 records** contribute to positive-distance fare comparisons, while **5,763,400** meet the more restrictive distance >= 0.5 miles and motion-quality requirements for fare per mile. Median metered fares increase with distance; among 2–3 mile trips, the median is **$16.30** for both card and cash records. Fare per mile falls across distance groups and should be interpreted by stratum rather than as one undifferentiated average. Figures RQ4.1 and RQ4.2 and their CSV tables provide exact breakdowns.
+The conventional fare cohort includes positive, recorded metered fares and totals for card/cash transactions. **6,018,643 records** contribute to positive-distance fare comparisons, while **5,763,400** meet the more restrictive distance >= 0.5 miles and motion-quality requirements for fare per mile. Median metered fares increase with distance; among trips above 2 and up to 3 miles, the median is **$16.30** for both card and cash records. Median fare per mile generally falls through 40 miles and rises in the small group above 40 miles and should be interpreted by stratum rather than as one undifferentiated average. Figures RQ4.1 and RQ4.2 and their CSV tables provide exact breakdowns.
 
 ## 5. RQ4 — Recorded credit-card tipping
 
@@ -39,7 +39,7 @@ By month, the 1.5 × IQR outlier rate was **5.70% in May** (171,869 / 3,014,327)
 
 ## 7. Limitations
 
-Two months and one service do not represent all New York City mobility; TLC vendor-submitted records may contain omissions and corrections. Researcher-defined speed, distance, time and IQR screens identify observations for review rather than confirmed recording mistakes. Apparent payment-method effects are sensitive to billing and recorded-tip rules. **Dataset status is CANDIDATE_NOT_FROZEN; the team must review cleaning policy before release v1.**
+Two months and one service do not represent all New York City mobility; TLC vendor-submitted records may contain omissions and corrections. Researcher-defined speed, distance, time and IQR screens identify observations for review rather than confirmed recording mistakes. Apparent payment-method effects are sensitive to billing and recorded-tip rules. The v1.0 handoff preserves this policy. Any future change requires a separate release and new estimates.
 
 ## References and reproducibility
 

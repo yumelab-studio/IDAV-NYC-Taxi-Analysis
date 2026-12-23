@@ -67,19 +67,20 @@ for f in files:
 
 **Interpretation rules:** cash tips are not recorded in TLC's `tip_amount`; do not label absent recorded cash tips as zero cash tips. Keep Flex Fare (`payment_type = 0`) separate from conventional cash/card transactions. Rare high speeds and extreme cost-per-mile values are review flags, not necessarily data errors. Use the correct denominator for each research question.
 
-## 4. Run the completed geographic analysis (Part C)
+## 4. Run the study and geography dashboards
 
-The `geography/` analysis and dashboard default to the official **May–June 2025** release. Download the existing v1 folder into the Git-ignored `data/v1/` directory, preserving its `data/`, `reference/` and `docs/` subfolders. From the repository root:
+Both dashboards use **May–June 2025** by default. For the maps, copy the shared v1 folder into the Git-ignored `data/v1/` directory, preserving the `data/`, `reference/` and `docs/` subfolders. The integrated map uses the same pickup dates as RQ1. From the repository root, install the dependencies and start the [integrated dashboard](../dashboard/app.py) for all five questions.
 
 ```bash
 python -m pip install -r requirements.txt -r geography/requirements.txt
-python -m streamlit run geography/dashboard.py
-python -m geography.project_analysis --png
+python -m streamlit run dashboard/app.py
 ```
 
-The command-line analysis validates the manifest checksums and monthly row counts before generating results. The spatial cohort uses actual pickup dates and the stored `eligible_spatial` mask, with polygon coverage reported separately. See [the geography guide](../geography/README.md), [executed notebook](../geography/geographic_analysis.ipynb), and [RQ2 report](IDAV_geographic_analysis_report.md).
+For the standalone zone and route explorer, run `python -m streamlit run geography/dashboard.py`. Only the optional `--demo` mode uses the January–February 2024 sample.
 
-The separate January–February 2024 demonstration now requires `--demo`. Its results are not included in the 2025 report.
+Run `python -m geography.project_analysis --png` to verify the original release checksums and monthly row counts, then regenerate the geographic report, tables and figures. The spatial cohort uses actual pickup dates and the stored `eligible_spatial` flag. Map coverage is reported separately.
+
+[Geography guide](../geography/README.md) · [Executed notebook](../geography/geographic_analysis.ipynb) · [RQ2 report](IDAV_geographic_analysis_report.md)
 
 ## 5. Reuse financial and outlier figures
 
@@ -89,6 +90,6 @@ Five reusable Plotly functions are in `src/rq4_rq5_figures.py`. They consume the
 
 - The `docs/release_manifest_v1.json` stored with the Drive data is authoritative for checksums and source lineage.
 - Cleaning logic: `src/data_cleaning.py`; notebook sequence: `notebooks/01_...` through `06_shared_dataset_release_and_handoff.ipynb`.
-- Historical pre-release review: [DATA_CLEANING_POLICY_FOR_REVIEW.md](DATA_CLEANING_POLICY_FOR_REVIEW.md).
+- Historical pre-release review: [DATA_CLEANING_POLICY_FOR_REVIEW.md](archive/DATA_CLEANING_POLICY_FOR_REVIEW.md).
 - Keep the raw and processed Parquet files **out of Git**. Never replace a version-pinned v1 file in place; use `v2` and recompute downstream metrics if the cleaning policy changes.
-- Part C geographic results are available in the RQ2 report and `09_*` artifacts. Integration and review of the team's final 12–15-page report remain collaborative tasks.
+- The [final report](IDAV_NYC_Yellow_Taxi.pdf) and [study notes](STUDY_NOTES.md) cover geography, the dashboard and statistical checks. The [geographic summary](tables/09_geography_summary.json) records map coverage and the inputs used for the detailed RQ2 tables.

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 393" width="1100" height="393" role="img"><title>Hourly mean pickups and median speed on weekdays</title>
+<rect x="0" y="0" width="1100" height="393" fill="#102B37"/>
+<text x="36" y="49" text-anchor="start" font-family="Arial, sans-serif" font-size="31" font-weight="700" fill="#FFFFFF">The slowest hour comes seven hours before the busiest</text>
+<text x="36" y="137" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">PICKUPS</text>
+<text x="36" y="163" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#85DCCF">mean count</text>
+<rect x="185" y="163.9" width="28" height="29.1" fill="#69BEB2"/>
+<rect x="221" y="178.1" width="28" height="14.9" fill="#69BEB2"/>
+<rect x="257" y="185.1" width="28" height="7.9" fill="#69BEB2"/>
+<rect x="293" y="187.7" width="28" height="5.3" fill="#69BEB2"/>
+<rect x="329" y="187.2" width="28" height="5.8" fill="#69BEB2"/>
+<rect x="365" y="183.1" width="28" height="9.9" fill="#69BEB2"/>
+<rect x="401" y="171.5" width="28" height="21.5" fill="#69BEB2"/>
+<rect x="437" y="152.4" width="28" height="40.6" fill="#69BEB2"/>
+<rect x="473" y="138.9" width="28" height="54.1" fill="#69BEB2"/>
+<rect x="509" y="138.9" width="28" height="54.1" fill="#69BEB2"/>
+<rect x="545" y="139.6" width="28" height="53.4" fill="#69BEB2"/>
+<rect x="581" y="137.5" width="28" height="55.5" fill="#69BEB2"/>
+<rect x="617" y="132.9" width="28" height="60.1" fill="#69BEB2"/>
+<rect x="653" y="129.8" width="28" height="63.2" fill="#69BEB2"/>
+<rect x="689" y="123.0" width="28" height="70.0" fill="#69BEB2"/>
+<rect x="725" y="119.3" width="28" height="73.7" fill="#69BEB2"/>
+<rect x="761" y="116.5" width="28" height="76.5" fill="#69BEB2"/>
+<rect x="797" y="105.7" width="28" height="87.3" fill="#69BEB2"/>
+<rect x="833" y="101.0" width="28" height="92.0" fill="#FFCA32"/>
+<text x="847" y="92.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#FFCA32">10,805</text>
+<rect x="869" y="114.7" width="28" height="78.3" fill="#69BEB2"/>
+<rect x="905" y="121.3" width="28" height="71.7" fill="#69BEB2"/>
+<rect x="941" y="116.2" width="28" height="76.8" fill="#69BEB2"/>
+<rect x="977" y="119.4" width="28" height="73.6" fill="#69BEB2"/>
+<rect x="1013" y="136.2" width="28" height="56.8" fill="#69BEB2"/>
+<text x="36" y="273" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">SPEED</text>
+<text x="36" y="299" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#85DCCF">median mph</text>
+<rect x="185" y="255.2" width="28" height="73.8" fill="#458F91"/>
+<text x="199" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">00</text>
+<rect x="221" y="248.9" width="28" height="80.1" fill="#458F91"/>
+<text x="235" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">01</text>
+<rect x="257" y="248.4" width="28" height="80.6" fill="#458F91"/>
+<text x="271" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">02</text>
+<rect x="293" y="245.6" width="28" height="83.4" fill="#458F91"/>
+<text x="307" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">03</text>
+<rect x="329" y="237.0" width="28" height="92.0" fill="#458F91"/>
+<text x="343" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">04</text>
+<rect x="365" y="239.5" width="28" height="89.5" fill="#458F91"/>
+<text x="379" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">05</text>
+<rect x="401" y="254.5" width="28" height="74.5" fill="#458F91"/>
+<text x="415" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">06</text>
+<rect x="437" y="270.5" width="28" height="58.5" fill="#458F91"/>
+<text x="451" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">07</text>
+<rect x="473" y="281.0" width="28" height="48.0" fill="#458F91"/>
+<text x="487" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">08</text>
+<rect x="509" y="284.5" width="28" height="44.5" fill="#458F91"/>
+<text x="523" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">09</text>
+<rect x="545" y="287.3" width="28" height="41.7" fill="#458F91"/>
+<text x="559" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">10</text>
+<rect x="581" y="289.5" width="28" height="39.5" fill="#FFCA32"/>
+<text x="595" y="280.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#FFCA32">7.435</text>
+<text x="595" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFCA32">11</text>
+<rect x="617" y="289.1" width="28" height="39.9" fill="#458F91"/>
+<text x="631" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">12</text>
+<rect x="653" y="288.0" width="28" height="41.0" fill="#458F91"/>
+<text x="667" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">13</text>
+<rect x="689" y="288.1" width="28" height="40.9" fill="#458F91"/>
+<text x="703" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">14</text>
+<rect x="725" y="288.9" width="28" height="40.1" fill="#458F91"/>
+<text x="739" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">15</text>
+<rect x="761" y="288.0" width="28" height="41.0" fill="#458F91"/>
+<text x="775" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">16</text>
+<rect x="797" y="287.7" width="28" height="41.3" fill="#458F91"/>
+<text x="811" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">17</text>
+<rect x="833" y="285.8" width="28" height="43.2" fill="#458F91"/>
+<text x="847" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFCA32">18</text>
+<rect x="869" y="281.6" width="28" height="47.4" fill="#458F91"/>
+<text x="883" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">19</text>
+<rect x="905" y="275.9" width="28" height="53.1" fill="#458F91"/>
+<text x="919" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">20</text>
+<rect x="941" y="273.2" width="28" height="55.8" fill="#458F91"/>
+<text x="955" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">21</text>
+<rect x="977" y="270.6" width="28" height="58.4" fill="#458F91"/>
+<text x="991" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">22</text>
+<rect x="1013" y="266.4" width="28" height="62.6" fill="#458F91"/>
+<text x="1027" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">23</text>
+<text x="36" y="380" text-anchor="start" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#FFFFFF">Weekday pickup hour   /   Demand uses all in-period pickups. Speed uses motion-eligible records.</text>
+</svg>
