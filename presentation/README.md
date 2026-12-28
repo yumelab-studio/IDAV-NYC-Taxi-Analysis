@@ -6,7 +6,7 @@
 
 ## Rehearsal
 
-Use Presenter View for the Bosnian notes. Aim for 7 minutes 5 seconds including the demonstration. Reserve the remainder of the ten-minute slot for questions. Each speaker should describe her own contribution in her own words.
+Use Presenter View for the Bosnian notes. Aim for 7 minutes 15 seconds including the demonstration. Reserve the remainder of the ten-minute slot for questions. Each speaker should describe her own contribution in her own words.
 
 | Time | Slides | Speaker | Handoff |
 | --- | --- | --- | --- |
@@ -14,23 +14,23 @@ Use Presenter View for the Bosnian notes. Aim for 7 minutes 5 seconds including 
 | 1:35–2:55 | 4–5 | Vanesa | Compare hourly demand and duration. Could the trips start in different places? |
 | 2:55–4:10 | 6–7 | Lamija | Show how rankings depend on counting rules and direction. Can we hold both endpoints fixed? |
 | 4:10–5:35 | 8–9 | Tajra | Explain the 73 matched groups and limited coverage. |
-| 5:35–6:20 | 10 | Lamija | Demonstrate the GUI and explain why the same price can trigger different flags. |
-| 6:20–7:05 | 11 | Tajra | State the practical takeaway, limits and next study. |
+| 5:35–6:30 | 10 | Lamija | Demonstrate the GUI and explain why the same price can trigger different flags. |
+| 6:30–7:15 | 11 | Tajra | State the practical takeaway, limits and next study. |
 
-The talk ends on the skyline. Slide 12 is a hidden Python appendix for questions. In PowerPoint Slide Show, type 12 and press Enter to open it if asked. The slides use manual advances so each speaker can control the pace.
+The talk ends with the taxi on slide 11. Slide 12 is a hidden Python appendix for questions. In PowerPoint Slide Show, type 12 and press Enter to open it if asked. The slides use manual advances so each speaker can control the pace.
 
-## Capture for slide 10
+## Slide 10
 
-Use the live app in a desktop browser. Wait for **Live map and filters ready**. Rehearse the switches once, then return to Overview. Hide notifications and personal tabs, enter full screen and capture the application in landscape 16:9. Aim for a silent 1920 × 1080 H.264 MP4 at 30 fps. Keep the sidebar visible and move the cursor slowly. Trim loading pauses.
+[Download the offline GUI demo](GUI.mp4?raw=true). This silent 55-second walkthrough uses an edited sequence of screen captures from the public app with instructions alongside each view. Click the video in PowerPoint Slide Show. Keep the MP4 open in a separate player in case your version of Impress does not play embedded media. The PDF shows the poster and the QR link.
 
-| Clip time | Action | Hold on screen |
-| --- | --- | --- |
-| 0–8 s | Overview, Credit card | 05:00 and 11:00, $13.50 and $18.40 |
-| 8–23 s | RQ2 · Zones and routes → Map endpoint. Move from Pickup to Drop-off and hover over Manhattan. | Keep the legend in frame. If WebGL fails, use the static zones map and switch endpoints. Time filters always refer to pickup. |
-| 23–33 s | Matched routes → Origin → Clinton East. Hover over the point at +15.05 min and +$9.10. | Lenox Hill East, band starting at 2.25 miles |
-| 33–45 s | RQ5 · Quality → Test a fare per mile. Leave Credit card, 10 USD per mile and 1.5 IQR fixed. Change the distance band from 2–3 to 5–8 miles. | Show Within limits, then Flag for review. Hold the result for two seconds. |
-
-Slide 10 currently uses a screenshot and a live QR link. For offline playback insert the clip from this device over the screenshot, preserve the QR code, set playback to automatic and test in Slide Show mode with Wi-Fi off. Keep the PDF and MP4 alongside the deck as a backup.
+| Seconds | Narration |
+| --- | --- |
+| 0–11 | Compare weekday fares by card and cash. The later group still pays more. |
+| 11–25 | Compare pickup counts, check the leading zone and read the drop-off map. |
+| 25–33 | Read the hourly speed scatter and the card tip heatmap. |
+| 33–42 | Select Clinton East. Five matched groups remain. |
+| 42–51 | Keep the price fixed at $10 per mile. Only the longer distance band triggers a review. |
+| 51–55 | Open Evidence for the sensitivity checks. |
 
 ## Likely questions
 

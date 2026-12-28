@@ -23,7 +23,8 @@
 <p align="center">
   <a href="presentation/NYC_Yellow_Taxi.pptx?raw=true"><strong>PowerPoint</strong></a> ·
   <a href="presentation/NYC_Yellow_Taxi.pdf">View slides</a> ·
-  <a href="presentation/README.md">GUI demo guide</a> ·
+  <a href="presentation/README.md">Demo guide</a> ·
+  <a href="presentation/GUI.mp4?raw=true">Watch GUI demo</a> ·
   <a href="report/SUBMISSION.md">Submission guide</a>
 </p>
 
