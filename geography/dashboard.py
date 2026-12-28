@@ -9,6 +9,7 @@ import streamlit as st
 
 # Streamlit runs this as a script; share the package used by the notebook.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from geography.night_theme import night_chart
 from geography.zone_analysis import (
     DAY_TYPES, DEMO_DATES, DEMO_FILES, LOOKUP_FILE, PROJECT_DATES, PROJECT_FILES,
     ZONE_FILE, borough_flow_chart, borough_flows, filter_by_pickup_time,
@@ -73,11 +74,11 @@ def show_places(summary, features, endpoint, area):
     mapped.metric("Mapped trips in selected area", f"{summary.zones['trips'].sum():,}")
     active.metric("Active zones", f"{summary.zones['trips'].gt(0).sum():,}")
     if summary.zones["trips"].gt(0).any():
-        st.plotly_chart(zone_map(summary.zones, features, endpoint, fit_to_zones=True),
+        night_chart(zone_map(summary.zones, features, endpoint, fit_to_zones=True),
                         theme=None, width="stretch", key=f"zone_map:{endpoint}:{area or 'all'}")
-        st.caption("Darker zones have more recorded trips. Hover for exact counts. Colors rescale for the selected view.")
+        st.caption("Brighter zones have more recorded trips. Hover for exact counts. Colors rescale for the selected view.")
         st.subheader("10 busiest zones")
-        st.plotly_chart(ranked_zones(summary.zones), theme=None, width="stretch", key="zone_ranking")
+        night_chart(ranked_zones(summary.zones), theme=None, width="stretch", key="zone_ranking")
     else:
         st.info("No mapped trips match these choices. Try another area or use Reset view.")
     section_navigation()
@@ -105,20 +106,20 @@ def show_routes(activity, names, features, dates, hours, day_type, endpoint, are
         st.info("No mapped connections match these choices.")
     else:
         st.subheader("Route map · 10 busiest connections")
-        st.plotly_chart(route_map(summary.routes, features, top_n=10, fit_to_routes=True),
+        night_chart(route_map(summary.routes, features, top_n=10, fit_to_routes=True),
                         theme=None, width="stretch",
                         key=f"route_map:{endpoint}:{pickup_area}:{dropoff_area}:{include_same_zone}")
-        st.caption("Green marks the origin; orange marks the destination. Lines connect zone centers, not the actual roads taken. Reverse directions count separately.")
+        st.caption("Blue marks the origin and yellow marks the destination. Lines connect zone centers, not the actual roads taken. Reverse directions count separately.")
         st.subheader("10 busiest directed connections")
         ranking = ranked_routes(summary.routes)
         top = summary.routes.head(10)
         ranking.data[0].y = top["pickup_zone"] + "<br>→ " + top["dropoff_zone"]
         ranking.update_layout(height=620)
         ranking.update_yaxes(tickfont={"size": 11})
-        st.plotly_chart(ranking, theme=None, width="stretch", key="route_ranking")
+        night_chart(ranking, theme=None, width="stretch", key="route_ranking")
     st.subheader("Borough-to-borough flows")
     matrix = borough_flows(summary.routes, names["Borough"].unique())
-    st.plotly_chart(borough_flow_chart(matrix), theme=None, width="stretch", key="borough_flows")
+    night_chart(borough_flow_chart(matrix), theme=None, width="stretch", key="borough_flows")
     included = "included" if include_same_zone else "excluded"
     st.caption(f"Rows are pickup areas; columns are drop-off areas. Trips within the same taxi zone are {included}. This heatmap follows the route choices above.")
     st.caption(f"Before area and same-zone filters, {summary.trips_without_mapped_route:,} trips in this time window lack at least one mapped endpoint.")

@@ -13,6 +13,7 @@ import rq1_rq3_figures as time
 import rq4_rq5_figures as money
 from study import FILES, REFS, PERIOD, TABLES, load_study
 from dashboard import show_places, show_routes, show_data
+from geography.night_theme import night_chart
 from zone_analysis import filter_by_pickup_time, summarize_zones
 
 
@@ -21,7 +22,7 @@ def table(stem):
 
 
 def show(fig):
-    st.plotly_chart(fig, theme=None, width="stretch")
+    night_chart(fig, theme=None, width="stretch")
 
 
 def chart(stem, plot, note):
@@ -240,9 +241,12 @@ def geography():
 st.set_page_config(page_title="NYC Yellow Taxi | May–June 2025", page_icon="🚕", layout="wide")
 st.markdown("""<style>
 .block-container {padding-top:3.3rem; max-width:1220px}
-[data-testid="stMetric"] {border-top:4px solid #FFCA32; padding-top:.35rem}
+[data-testid="stMetric"] {background:#142D4B; border-top:3px solid #FFCA32; border-radius:10px; padding:.65rem .9rem}
 [data-testid="stSidebar"] h1 {letter-spacing:-.04em; font-size:1.85rem}
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#c4dada}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#BDD3ED}
+[data-testid="stPlotlyChart"] {border-radius:12px; overflow:hidden}
+[data-testid="stCaptionContainer"] p {color:#BBD0E9}
+[data-testid="stSidebar"] h1 {color:#FFCA32}
 h2 {letter-spacing:-.035em}
 </style>""", unsafe_allow_html=True)
 st.sidebar.markdown('<div style="background:#ffca32;color:#102b37;display:inline-block;font-weight:800;padding:5px 12px;letter-spacing:2px">NYC &nbsp; / &nbsp; 06</div>', unsafe_allow_html=True)
@@ -276,7 +280,7 @@ view = st.sidebar.radio("Explore", ["Overview", "Compare hours", "Matched routes
                         "RQ3 · Speed", "RQ4 · Fares and tips", "RQ5 · Quality"])
 st.sidebar.markdown("**8,914,805** source records  \n**8,781,950** retained  \n**8,781,929** within pickup dates")
 st.sidebar.caption("NYC TLC Yellow Taxi. RQ4–5 use both source files. Other views restrict pickup dates.")
-st.markdown('<div style="font-weight:700;letter-spacing:2px;font-size:.79rem;color:#006E70;border-bottom:1px solid #bdd1d0;padding-bottom:9px">URBAN MOBILITY &nbsp; / &nbsp; NEW YORK CITY &nbsp; + &nbsp; MAY – JUNE 2025</div>', unsafe_allow_html=True)
+st.markdown('<div style="font-weight:700;letter-spacing:2px;font-size:.79rem;color:#FFCA32;border-bottom:1px solid #344F70;padding-bottom:9px">URBAN MOBILITY &nbsp; / &nbsp; NEW YORK CITY &nbsp; + &nbsp; MAY – JUNE 2025</div>', unsafe_allow_html=True)
 if view == "Overview":
     overview()
 elif view == "Compare hours":
