@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="60" viewBox="0 0 360 60" role="img">
+<title>Launch dashboard</title>
+<rect width="360" height="60" rx="11" fill="#102B37"/>
+<rect x="2" y="2" width="356" height="56" rx="9" fill="#FFCA32"/>
+<circle cx="34" cy="30" r="18" fill="#102B37"/>
+<path d="M30 21l13 9-13 9Z" fill="#FFCA32"/>
+<text x="68" y="37" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#102B37">LAUNCH DASHBOARD</text>
+<path d="M315 38l17-17m-15 0h15v15" fill="none" stroke="#102B37" stroke-width="3"/>
+</svg>

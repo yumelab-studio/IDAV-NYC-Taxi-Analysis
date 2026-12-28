@@ -1,6 +1,7 @@
 """Run with python -m streamlit run dashboard/app.py."""
 from pathlib import Path
 import sys
+import os
 import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
@@ -85,7 +86,7 @@ def compare():
                                      minutes=("minutes","median"),fare_usd=("fare","median"))
         t.index.name = "pickup_hour"
     else:
-        st.info("Preview · weekdays, all zones, 2 ≤ miles < 3. Run python src/rebuild_local.py for custom days, distances and zones.")
+        st.info("Preview · weekdays, all zones, 2 ≤ miles < 3. Full filters become available after data setup.")
         t = table("10_weekday_fare_duration")
         t = t[t.payment_type == code].set_index("pickup_hour")
     if t.empty:
@@ -214,7 +215,7 @@ def geography():
     with st.expander("Airport flows · full period"):
         st.dataframe(table("09_airports"), hide_index=True)
     if not all(p.is_file() for p in FILES + REFS):
-        st.info("For the map and filters, use the shared data/v1 folder or run python src/rebuild_local.py from the repository root.")
+        st.info("See the data status in the sidebar." if os.environ.get("IDAV_BROWSER") else "For the map and filters, use the shared data/v1 folder or run python src/rebuild_local.py from the repository root.")
         return
     names, features, activity = study_data(tuple(p.stat().st_mtime_ns for p in FILES + REFS))
     st.subheader("Explore by pickup time", anchor="explorer")
@@ -247,6 +248,30 @@ h2 {letter-spacing:-.035em}
 st.sidebar.markdown('<div style="background:#ffca32;color:#102b37;display:inline-block;font-weight:800;padding:5px 12px;letter-spacing:2px">NYC &nbsp; / &nbsp; 06</div>', unsafe_allow_html=True)
 st.sidebar.title("Yellow Taxi")
 st.sidebar.caption("MAY – JUNE 2025   /   61 DAYS")
+
+def browser_status():
+    """Refresh the page once when the atomic data release becomes available."""
+    ready = all(p.is_file() for p in FILES + REFS)
+    if ready:
+        st.sidebar.success("Live map and filters ready")
+    elif (ROOT / "data/v1").exists():
+        st.sidebar.warning("Incomplete v1 folder. Use a fresh codespace for the full map.")
+    else:
+        @st.fragment(run_every=5)
+        def check_release():
+            if all(p.is_file() for p in FILES + REFS):
+                st.rerun()
+            state = Path("/tmp/idav-status")
+            if state.exists() and state.read_text().strip() == "failed":
+                st.warning("Data setup failed. Summaries remain available. Check /tmp/idav-data.log and restart the codespace to retry.")
+            else:
+                st.info("Preparing the map and trip filters. Explore the charts now. This page refreshes when ready.")
+        with st.sidebar:
+            check_release()
+
+
+if os.environ.get("IDAV_BROWSER") == "1":
+    browser_status()
 view = st.sidebar.radio("Explore", ["Overview", "Compare hours", "Matched routes", "RQ1 · Demand", "RQ2 · Zones and routes",
                         "RQ3 · Speed", "RQ4 · Fares and tips", "RQ5 · Quality"])
 st.sidebar.markdown("**8,914,805** source records  \n**8,781,950** retained  \n**8,781,929** within pickup dates")

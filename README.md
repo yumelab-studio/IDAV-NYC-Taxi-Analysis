@@ -1,5 +1,12 @@
 ![NYC Yellow Taxi | Time, fares and pickup patterns in New York City, May and June 2025](images/overview/banner.png)
 
+<p align="center">
+  <a href="https://codespaces.new/yumelab-studio/IDAV-NYC-Taxi-Analysis?quickstart=1"><img src="images/overview/launch.svg" alt="Launch live dashboard in GitHub Codespaces" width="360"></a><br>
+  <strong>Open the interactive app in your browser</strong><br>
+  Choose <b>Create codespace</b> or resume your session. The dashboard opens automatically after setup.<br>
+  <sub>GitHub sign-in and repository access required · Uses Codespaces quota · <a href="#browser-setup">Launch help</a></sub>
+</p>
+
 <table>
   <tr>
     <td width="150" align="center">
@@ -76,7 +83,7 @@ The routes may differ. To see whether payment type alone explains the pattern, w
 
 [![Live Streamlit overview with the two payment choices and aligned time and fare charts](images/overview/dashboard.png)](dashboard/app.py)
 
-**[Launch on your computer](#run-locally)** · [Dashboard code](dashboard/app.py) · [Full chart gallery](images/README.md)
+**[Launch in browser](https://codespaces.new/yumelab-studio/IDAV-NYC-Taxi-Analysis?quickstart=1)** · **[Launch on your computer](#run-locally)** · [Dashboard code](dashboard/app.py) · [Full chart gallery](images/README.md)
 
 ### Compare hours and matched routes
 
@@ -566,6 +573,14 @@ The original study replay executed notebooks 01–09 and compared the 26 integra
 [Read the verification notes](report/STUDY_NOTES.md) · [Review the repeated-key check](src/zone_sensitivity.py) · [Inspect the daily comparisons](src/robustness.py)
 
 ---
+## Browser setup
+
+[Launch the dashboard](https://codespaces.new/yumelab-studio/IDAV-NYC-Taxi-Analysis?quickstart=1) from a GitHub account with access to this project. Confirm creation or resume a codespace created with this configuration. The first start installs dependencies in the cloud. Allow a few minutes. If the dashboard tab does not appear, open **Ports → 8501 → Open in Browser**. Keep the port private.
+
+The overview opens while the two months of TLC data and zone files are prepared. Wait for the green status before using the live map and custom trip filters. Existing local v1 files are preserved. If your codespace predates this launcher, create a fresh one on main.
+
+Stop the codespace at [Your codespaces](https://github.com/codespaces) after your session to stop compute usage. Saved environments consume storage until deleted. Check your account allowance before starting. Local setup is still available below.
+
 ## Run locally
 
 Use **Python 3.12** from the project root. On Windows, open PowerShell in the folder containing this README. These commands use a virtual environment without changing the PowerShell execution policy.
