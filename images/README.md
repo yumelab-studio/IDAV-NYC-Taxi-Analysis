@@ -2,7 +2,7 @@
 
 [Study report](../report/IDAV_NYC_Yellow_Taxi.pdf) · [Dashboard setup](../README.md#run-locally) · [Source tables](../report/tables/)
 
-All times are local to New York. Open a PNG for the full resolution. To explore the five HTML files, download them and open them in a browser with internet access for Plotly. GitHub shows the HTML source.
+All times are local to New York. Open a PNG for the full resolution. Use the [Python dashboard](https://idav-nyc-yellow-taxi.streamlit.app/) for interactive exploration. For the five optional HTML exports, download them and open them in a browser with internet access for Plotly. GitHub shows the HTML source.
 
 ## RQ1 · Demand
 
@@ -23,6 +23,11 @@ All times are local to New York. Open a PNG for the full resolution. To explore 
 ### Zone counts
 
 [![Zone counts](09_zone_counts.png)](09_zone_counts.png)
+
+- [Endpoint maps](../report/figures/09_rq2_figure_01_pickup_dropoff_maps.png)
+- [Busiest zones](../report/figures/09_rq2_figure_02_busiest_zones.png)
+- [Directed routes](../report/figures/09_rq2_figure_03_directed_routes.png)
+- [Borough flows](../report/figures/09_rq2_figure_04_borough_flows.png)
 
 ## RQ3 · Speed and duration
 

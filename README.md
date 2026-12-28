@@ -12,13 +12,20 @@
       <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img src="images/overview/report-cover.png" width="130" alt="Open the NYC Yellow Taxi PDF report"></a>
     </td>
     <td valign="middle">
-      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img alt="Read the 14-page report" src="images/overview/report.svg"></a>
+      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img alt="Read the 31-page report" src="images/overview/report.svg"></a>
       <h2><a href="report/IDAV_NYC_Yellow_Taxi.pdf">Project overview · PDF ↗</a></h2>
       <p><strong>Start here for the full study.</strong> The report walks through all five research questions, from data cleaning to the maps, findings and limitations.</p>
-      <p><a href="report/IDAV_NYC_Yellow_Taxi.pdf"><strong>Open the 14-page report</strong></a> &nbsp; · &nbsp; <a href="#nyc-yellow-taxi">Explore the README ↓</a></p>
+      <p><a href="report/IDAV_NYC_Yellow_Taxi.pdf"><strong>Open the 31-page report</strong></a> &nbsp; · &nbsp; <a href="#nyc-yellow-taxi">Explore the README ↓</a></p>
     </td>
   </tr>
 </table>
+
+<p align="center">
+  <a href="presentation/NYC_Yellow_Taxi.pptx?raw=true"><strong>PowerPoint with speaker notes</strong></a> ·
+  <a href="presentation/NYC_Yellow_Taxi.pdf">View slides</a> ·
+  <a href="presentation/README.md">GUI demo guide</a> ·
+  <a href="report/SUBMISSION.md">Submission guide</a>
+</p>
 
 <h1 align="center">NYC Yellow Taxi</h1>
 
@@ -80,17 +87,19 @@ The routes may differ. To see whether payment type alone explains the pattern, w
 
 ## Dashboard
 
-[![Live Streamlit overview with the two payment choices and aligned time and fare charts](images/overview/dashboard.png)](dashboard/app.py)
+[![Live Streamlit overview with the two payment choices and aligned time and fare charts](images/overview/live.jpg)](https://idav-nyc-yellow-taxi.streamlit.app/)
 
 **[Launch in browser](https://idav-nyc-yellow-taxi.streamlit.app/)** · **[Launch on your computer](#run-locally)** · [Dashboard code](dashboard/app.py) · [Full chart gallery](images/README.md)
 
 ### Compare hours and matched routes
 
-[![Two selectable hours, payment method, day type, distance slider and endpoint selectors](images/overview/compare.png)](images/overview/compare.png)
+[![Two selectable hours, payment method, day type, distance slider and endpoint selectors](images/overview/hours.jpg)](images/overview/hours.jpg)
 
 **Compare hours** lets you choose two hours and download the hourly medians. Without local trip files, it uses the published weekday, standard-rate cohort from 2 to under 3 miles. With v1, select day type, distance and either endpoint. A blank hour means no eligible observations. Sparse cells get a warning.
 
-**Matched routes** asks a narrower question. The two hours stay fixed, and you can pick an origin to see which comparable groups remain. [Read the result](#matched-routes) or [open the screen preview](images/overview/matched.png).
+**Matched routes** asks a narrower question. The two hours stay fixed, and you can pick an origin to see which comparable groups remain. [Read the result](#matched-routes) or [open the screen preview](images/overview/routes.jpg).
+
+**Evidence** lets you inspect the 32 source tables, compare complete weeks and review the daily tests. One check removes each of the 52 directed zone pairs in turn, including all distance bands for that pair. The median fare difference stays at **+$6.30** across all 52 runs. That stability applies to the matched sample only. [Python calculation](src/evidence.py)
 
 ### Try the analysis yourself
 
@@ -602,6 +611,19 @@ The overview, summary plots and route tables work from a clean clone. For the in
 - **Team copy.** Copy the entire shared Drive folder `IDAV_NYC_Taxi_Analysis/shared_data/v1/` into `data/v1/`. Keep the nested `data/`, `reference/` and `docs/` folders. [File names and manifest](report/TEAM_DATASET_HANDOFF_v1.md).
 - **Local rebuild.** In a fresh clone without `data/v1/`, run `.\.venv\Scripts\python.exe src/rebuild_local.py` on Windows or `.venv/bin/python src/rebuild_local.py` on macOS/Linux. This downloads about 150 MB of public inputs, verifies source fingerprints and refuses to replace an existing v1 directory.
 
+### Verification
+
+With the environment active, run these checks from the project root.
+
+```bash
+python tests/test_matches.py
+python tests/test_evidence.py
+python -m unittest geography.test_geography -v
+python tests/dashboard_smoke.py
+```
+
+These checks use saved results and test fixtures. The GUI smoke test covers all nine views in summary mode. Full geographic checks need the reference files. A browser without WebGL can use the static Matplotlib map when local trip data are available. The full replay below separately rebuilds the analysis from source records.
+
 ### Standalone geography dashboard
 
 For a view focused on taxi zones and routes, use the same May–June 2025 team copy and follow the [geography setup guide](geography/README.md#setup). Activate the virtual environment and run these commands from the project root.
@@ -613,7 +635,7 @@ python -m streamlit run geography/dashboard.py
 
 Use **Zones & maps**, **Routes & flows** and **Data & downloads** to move between the maps, top-ten rankings, borough flows and CSV downloads. Pickup date, hour and day type apply to both endpoints. **Reset view** restores the full period. The January–February 2024 example requires `--demo` and is excluded from the study.
 
-Run `python -m geography.project_analysis --png` with the team release manifest to regenerate the [geographic report](report/IDAV_geographic_analysis_report.md), six detailed tables and four figures. Run `python -m unittest geography.test_geography -v` to check the analysis and controls.
+Run `python -m geography.project_analysis --png` with the team release manifest to regenerate the [geographic report](report/IDAV_geographic_analysis_report.md), six detailed tables and four figures. Add `--html` only if you also need standalone Plotly files. Run `python -m unittest geography.test_geography -v` to check the analysis and controls.
 
 ### Reproduce the study
 
