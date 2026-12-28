@@ -12,16 +12,16 @@
       <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img src="images/overview/report-cover.png" width="130" alt="Open the NYC Yellow Taxi PDF report"></a>
     </td>
     <td valign="middle">
-      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img alt="Read the 31-page report" src="images/overview/report.svg"></a>
-      <h2><a href="report/IDAV_NYC_Yellow_Taxi.pdf">Project overview · PDF ↗</a></h2>
-      <p><strong>Start here for the full study.</strong> The report walks through all five research questions, from data cleaning to the maps, findings and limitations.</p>
-      <p><a href="report/IDAV_NYC_Yellow_Taxi.pdf"><strong>Open the 31-page report</strong></a> &nbsp; · &nbsp; <a href="#nyc-yellow-taxi">Explore the README ↓</a></p>
+      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img alt="Open report" src="images/overview/report.svg"></a>
+      <h2>NYC Yellow Taxi · PDF</h2>
+      <p>Why did the 11 am group pay more for a slightly shorter ride? We followed the fares from the raw taxi records to 73 groups of comparable trips.</p>
+      <p><a href="report/IDAV_NYC_Yellow_Taxi.pdf"><strong>Open report</strong></a> &nbsp; · &nbsp; <a href="#nyc-yellow-taxi">Explore the README ↓</a></p>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <a href="presentation/NYC_Yellow_Taxi.pptx?raw=true"><strong>PowerPoint with speaker notes</strong></a> ·
+  <a href="presentation/NYC_Yellow_Taxi.pptx?raw=true"><strong>PowerPoint</strong></a> ·
   <a href="presentation/NYC_Yellow_Taxi.pdf">View slides</a> ·
   <a href="presentation/README.md">GUI demo guide</a> ·
   <a href="report/SUBMISSION.md">Submission guide</a>
@@ -63,9 +63,9 @@ We took **8,914,805 records** from the NYC Taxi and Limousine Commission (TLC) a
 <details>
 <summary><b>How did we make the two groups comparable?</b></summary>
 
-We selected weekday pickups with the standard rate, credit card payment, positive meter fare and total, and a distance of at least 2 but under 3 miles. Both outcomes use the same motion-eligible observations. The fare field excludes tips and extras.
+We compared standard-rate weekday trips paid by card. Each trip covered at least 2 miles but less than 3. We required a positive meter fare and total charge. We used the same trips for both calculations after checking their speed and duration. Meter fares exclude tips and extras.
 
-The routes may differ. To see whether payment type alone explains the pattern, we repeated the comparison for cash. The median duration rose from **9.43 to 19.94 minutes**, and the median fare rose from **USD 12.80 to USD 18.40**.
+We repeated the comparison for cash trips. The median duration rose from **9.43 to 19.94 minutes**. The median fare rose from **USD 12.80 to USD 18.40**.
 
 [Read the selection code](src/robustness.py) · [Inspect both payment groups](report/tables/10_weekday_fare_duration.csv)
 
@@ -97,7 +97,7 @@ The routes may differ. To see whether payment type alone explains the pattern, w
 
 **Compare hours** lets you choose two hours and download the hourly medians. Without local trip files, it uses the published weekday, standard-rate cohort from 2 to under 3 miles. With v1, select day type, distance and either endpoint. A blank hour means no eligible observations. Sparse cells get a warning.
 
-**Matched routes** asks a narrower question. The two hours stay fixed, and you can pick an origin to see which comparable groups remain. [Read the result](#matched-routes) or [open the screen preview](images/overview/routes.jpg).
+**Matched routes** asks a narrower question. Choose a pickup zone to see which groups have enough trips at both hours. [Read the result](#matched-routes) or [open the screen preview](images/overview/routes.jpg).
 
 **Evidence** lets you inspect the 32 source tables, compare complete weeks and review the daily tests. One check removes each of the 52 directed zone pairs in turn, including all distance bands for that pair. The median fare difference stays at **+$6.30** across all 52 runs. That stability applies to the matched sample only. [Python calculation](src/evidence.py)
 
@@ -127,7 +127,7 @@ The map and the route list below it follow these controls. The reference tables 
 
 ## Demand
 
-**RQ1 · When does taxi demand peak, and how do weekdays differ from weekends?**
+**RQ1 · When does taxi demand peak and how do weekdays differ from weekends?**
 
 ### One peak, two very different mornings
 
@@ -174,7 +174,7 @@ A large weekend advantage after midnight offsets much of the weekday advantage l
 
 Each observation is one day. The sensitivity analysis used two-sided Welch tests with Bonferroni adjustment across four demand and three motion comparisons. The full-day interval includes zero. The other three intervals stay on one side of zero.
 
-The original pooled tests reached the same four decisions after removing Memorial Day and Juneteenth. The sample still covers only 61 days, and observations on nearby dates may be related.
+The original pooled tests reached the same four decisions after removing Memorial Day and Juneteenth. The sample still covers only 61 days. Observations on nearby dates may be related.
 
 [Original tests](report/tables/07_rq1_ttests.csv) · [Welch checks](report/tables/10_welch.csv)
 
@@ -186,7 +186,7 @@ The original pooled tests reached the same four decisions after removing Memoria
 
 ## Zones
 
-**RQ2 · Where do trips begin and end, and which routes carry the most records?**
+**RQ2 · Where do trips begin and end and which routes carry the most records?**
 
 [![Pickups and drop-offs across 263 taxi zones with common color breaks](images/09_zone_counts.png)](images/09_zone_counts.png)
 
@@ -427,7 +427,7 @@ For the second measure we require a positive pre-tip total and summarize rates b
 
 ## Quality
 
-**RQ5 · Which records are structurally invalid, and which prices look unusual among comparable trips?**
+**RQ5 · Which records are structurally invalid and which prices look unusual among comparable trips?**
 
 ### Three percentages with three different meanings
 
@@ -649,7 +649,7 @@ On macOS or Linux use `.venv/bin/python src/reproduce.py`. The [runner](src/repr
 
 - Allow several GB of RAM and disk space. Use a new destination for another run, for example `--out data/replay2`. The runner refuses to overwrite an existing directory.
 - For offline inputs, add `--raw-dir PATH` pointing to one folder containing the two original Parquet files, the lookup CSV and the zipped polygons, with their original names. The optional dictionary stays linked online.
-- Copies execute from the replay root using fresh IPython processes. The runner skips package installs and Drive transfers, and validates newly encoded candidate files against the fresh 03 manifest. Original Drive hashes stay in the source notebooks.
+- Copies execute from the replay root using fresh IPython processes. The runner skips package installs and Drive transfers. It validates newly encoded candidate files against the fresh 03 manifest. Original Drive hashes stay in the source notebooks.
 - From an active environment run `python tests/test_matches.py` for matching checks and `python tests/dashboard_smoke.py` for app interactions. Full map tests require v1 at the app root.
 
 **Quick notebook tour** · With the environment active, launch Jupyter from the repository root.
