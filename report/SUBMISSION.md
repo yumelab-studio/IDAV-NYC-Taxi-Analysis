@@ -20,7 +20,7 @@
 ## Delivery by 13 January 2027 at 23:59 Sarajevo time
 
 - Include the [report](IDAV_NYC_Yellow_Taxi.pdf), [PowerPoint](../presentation/NYC_Yellow_Taxi.pptx?raw=true), [slide PDF](../presentation/NYC_Yellow_Taxi.pdf), source code and [live GUI](https://idav-nyc-yellow-taxi.streamlit.app/). A team Drive folder can hold the complete package.
-- Test the embedded demo on slide 10 and keep the [55-second MP4](../presentation/GUI.mp4?raw=true) available offline.
+- Test the embedded demo on slide 11 and keep the [55-second MP4](../presentation/GUI.mp4?raw=true) available offline.
 - Verify access to the folder and repository for the professor and Medina Kapo. Include the GitHub link if submitting code through GitHub. One team member can email the links to both.
 - Rehearse all three contributions together. Allow 7–8 minutes at most for the talk and 10 minutes total with questions. Present the findings and GUI. Implementation details are in the report.
 - Test the GUI on the presentation computer. Check the map, hour controls and fare screen. Keep the PDF slides available offline.

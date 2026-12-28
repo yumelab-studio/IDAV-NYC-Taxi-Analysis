@@ -2,24 +2,29 @@
 
 [PowerPoint](NYC_Yellow_Taxi.pptx?raw=true) · [Slides for projection](NYC_Yellow_Taxi.pdf) · [Live GUI](https://idav-nyc-yellow-taxi.streamlit.app/) · [Study](../report/IDAV_NYC_Yellow_Taxi.pdf)
 
-![NYC Yellow Taxi presentation with eleven main slides and a Python appendix](preview.jpg)
+![NYC Yellow Taxi presentation with thirteen main slides and a Python appendix](preview.jpg)
+
+## Present offline
+
+[Download Present.html](Present.html?raw=true) and open it in Chrome or Edge. It contains all slides and the video. Press **F** for fullscreen. Advance with the arrow keys or Space. Press **End** for questions or **P** for the Python appendix. The video on slide 11 starts muted and has playback controls. Use the PowerPoint file for speaker notes and editable charts. The PowerPoint transitions use Morph with a fade fallback.
 
 ## Rehearsal
 
-Use Presenter View for the Bosnian notes. Aim for 7 minutes 15 seconds including the demonstration. Reserve the remainder of the ten-minute slot for questions. Each speaker should describe her own contribution in her own words.
+Allow 7 minutes 25 seconds including the demo. Leave the rest of the ten-minute slot for questions.
 
-| Time | Slides | Speaker | Handoff |
+| Time | Slides | Speaker | Story |
 | --- | --- | --- | --- |
-| 0:00–1:35 | 1–3 | Tajra | Introduce the data and exclusions. Why might two similar distances have different fares? |
-| 1:35–2:55 | 4–5 | Vanesa | Compare hourly demand and duration. Could the trips start in different places? |
-| 2:55–4:10 | 6–7 | Lamija | Show how rankings depend on counting rules and direction. Can we hold both endpoints fixed? |
-| 4:10–5:35 | 8–9 | Tajra | Explain the 73 matched groups and limited coverage. |
-| 5:35–6:30 | 10 | Lamija | Demonstrate the GUI and explain why the same price can trigger different flags. |
-| 6:30–7:15 | 11 | Tajra | State the practical takeaway, limits and next study. |
+| 0:00–1:05 | 1–3 | Tajra | What would a rider budget for a later trip? The initial $4.90 difference may reflect different routes. |
+| 1:05–1:45 | 4 | Tajra | Which records support a time comparison? |
+| 1:45–3:05 | 5–6 | Vanesa | Pickup counts cannot tell us how long a ride took. Compare durations within one distance range. |
+| 3:05–4:20 | 7–8 | Lamija | Explain why direction matters and how Python joins comparable trips. Focus on the logic. |
+| 4:20–5:45 | 9–10 | Tajra | Work through one route, then show what holds across all 73 groups. |
+| 5:45–6:40 | 11 | Lamija | Show how to explore the findings. |
+| 6:40–7:25 | 12–13 | Tajra | Return to the passenger, explain limited coverage and invite questions. |
 
-The talk ends with the taxi on slide 11. Slide 12 is a hidden Python appendix for questions. In PowerPoint Slide Show, type 12 and press Enter to open it if asked. The slides use manual advances so each speaker can control the pace.
+Slide 14 is a hidden Python appendix. Use it only for questions.
 
-## Slide 10
+## Slide 11
 
 [Download the offline GUI demo](GUI.mp4?raw=true). This silent 55-second walkthrough uses an edited sequence of screen captures from the public app with instructions alongside each view. Click the video in PowerPoint Slide Show. Keep the MP4 open in a separate player in case your version of Impress does not play embedded media. The PDF shows the poster and the QR link.
 
