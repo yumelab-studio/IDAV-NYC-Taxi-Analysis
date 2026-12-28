@@ -23,8 +23,8 @@ def digest(path):
 
 def prepare(work, raw):
     work.mkdir(parents=True, exist_ok=False)
-    for folder in ('src', 'geography', 'images', 'notebooks', 'dashboard'):
-        shutil.copytree(ROOT / folder, work / folder, ignore=shutil.ignore_patterns('__pycache__', '.ipynb_checkpoints'))
+    for folder in ('src', 'geography', 'images', 'notebooks', 'dashboard', '.streamlit'):
+        shutil.copytree(ROOT / folder, work / folder, ignore=shutil.ignore_patterns('__pycache__', '.ipynb_checkpoints', 'secrets.toml'))
     for name in ('requirements.txt', 'README.md'):
         shutil.copy2(ROOT / name, work)
     for key, expected in SOURCES.items():

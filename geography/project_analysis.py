@@ -248,7 +248,7 @@ Manhattan-to-Manhattan trips number **{int(flows.loc['Manhattan', 'Manhattan']):
 
 Run `python -m streamlit run geography/dashboard.py` from the repository root. The default is the official May–June 2025 release. Main controls select Pickups/Drop-offs, Area and Time of day, with dates, weekday/weekend and Reset view available. Jump links organize Zones & maps, Routes & flows, and Data & downloads. The endpoint map and ten-zone ranking, route map, ten-route ranking and borough heatmap are all displayed. Area selects origins in Pickup view and destinations in Drop-off view; the route section selects the other endpoint independently. Its same-zone option applies to the route map, ranking and heatmap. Full tables, coverage, cohort accounting and CSV downloads remain accessible. Route-map lines connect zone centers rather than reconstructing road paths.
 
-Reproduce the tables, interactive HTML and this report with `python -m geography.project_analysis`. Add `--png` to export the four publication figures with Matplotlib; no browser or map token is needed. `geography/geographic_analysis.ipynb` presents the same computations as an executable notebook. All numerical outputs are in `report/tables/09_*.csv` and `report/tables/09_geography_summary.json`. HTML figures use a shared local `plotly.min.js`, so keep that file alongside them for offline viewing.
+Reproduce the tables, interactive HTML and this report with `python -m geography.project_analysis --html`. Add `--png` to export the four publication figures with Matplotlib; no browser or map token is needed. `geography/geographic_analysis.ipynb` presents the same computations as an executable notebook. All numerical outputs are in `report/tables/09_*.csv` and `report/tables/09_geography_summary.json`. HTML figures use a shared local `plotly.min.js`, so keep that file alongside them for offline viewing.
 
 ## Limitations
 
@@ -263,7 +263,7 @@ The analysis covers two months of Yellow Taxi records, not all seasons, all taxi
 """
 
 
-def export_results(result, output_root=ROOT, *, png=False, features=None):
+def export_results(result, output_root=ROOT, *, png=False, features=None, html=False):
     output_root = Path(output_root)
     tables, figures = output_root / "report/tables", output_root / "report/figures"
     tables.mkdir(parents=True, exist_ok=True)
@@ -271,8 +271,9 @@ def export_results(result, output_root=ROOT, *, png=False, features=None):
     for name, frame in result.tables.items():
         frame.to_csv(tables / f"{name}.csv", index=False)
     (tables / "09_geography_summary.json").write_text(json.dumps(result.summary, indent=2) + "\n")
-    for name, figure in result.figures.items():
-        figure.write_html(figures / f"{name}.html", include_plotlyjs="directory", full_html=True)
+    if html:
+        for name, figure in result.figures.items():
+            figure.write_html(figures / f"{name}.html", include_plotlyjs="directory", full_html=True)
     if png:
         if features is None:
             raise ValueError("Zone features are required for static map exports.")
@@ -284,6 +285,7 @@ def export_results(result, output_root=ROOT, *, png=False, features=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--png", action="store_true", help="Also export report PNGs with Matplotlib.")
+    parser.add_argument("--html", action="store_true", help="Also save standalone interactive charts.")
     args = parser.parse_args()
     print("Verifying the shared v1.0 release…", flush=True)
     verification = verify_release()
@@ -292,7 +294,7 @@ def main():
     activity = load_trip_activity(PROJECT_FILES, PROJECT_DATES)
     result = analyze_geography(activity, names, features)
     result.summary["verified_inputs"] = verification
-    export_results(result, png=args.png, features=features)
+    export_results(result, png=args.png, features=features, html=args.html)
     print(json.dumps({k: v for k, v in result.summary.items() if k not in ("verified_inputs", "software")}, indent=2))
     print("RQ2 tables, figures and report exported.")
 

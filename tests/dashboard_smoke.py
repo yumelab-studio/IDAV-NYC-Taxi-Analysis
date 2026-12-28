@@ -48,4 +48,13 @@ if app.slider:
     app.slider[0].set_value((8,9)).run()
     assert "129,160" in [m.value for m in app.metric]
 assert not app.exception
-print("All dashboard checks passed.")
+
+
+go("Evidence")
+assert "10.7125" in app.metric[0].value
+widget(app.radio, "Median gap").set_value("USD").run()
+assert "6.3000 to 6.3000" in app.metric[0].value
+for mode, rows in [("Complete weeks",8), ("Daily tests",7), ("Source tables",20)]:
+    widget(app.radio,"Analysis").set_value(mode).run()
+    assert not app.exception and len(app.dataframe[0].value) == rows
+print("Evidence checks passed.")

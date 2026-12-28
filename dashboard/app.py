@@ -14,6 +14,7 @@ import rq4_rq5_figures as money
 from study import FILES, REFS, PERIOD, TABLES, load_study
 from dashboard import show_places, show_routes, show_data
 from geography.night_theme import night_chart
+from explorer import explore
 from zone_analysis import filter_by_pickup_time, summarize_zones
 
 
@@ -209,7 +210,9 @@ def geography():
     st.metric("Leading pickup zone · full period",ranking.Zone.iloc[0],f"{ranking[key].iloc[0]-ranking[key].iloc[1]:,} ahead")
     st.caption("Ranking only · compare the ten original leaders. Filters below operate on all records.")
     with st.expander("Why the leading pickup zone changes"):
+        st.write("A positive and a negative fare can offset each other. Removing the negative side tests the ranking without claiming that the remaining records are unique rides.")
         st.image(str(ROOT / "images/10_zone_sensitivity.png"), width="stretch")
+        st.dataframe(table("10_pickup_sensitivity"), hide_index=True)
     st.caption("Full-period comparison. The map below retains all in-period records. No duplicate screen is applied to the map.")
     st.caption("Full period · directed pairs between different mapped zones")
     st.dataframe(table("09_routes")[["pickup_zone", "dropoff_zone", "trips"]].head(5), hide_index=True)
@@ -217,6 +220,8 @@ def geography():
         st.dataframe(table("09_airports"), hide_index=True)
     if not all(p.is_file() for p in FILES + REFS):
         st.info("See the data status in the sidebar." if os.environ.get("IDAV_BROWSER") else "For the map and filters, use the shared data/v1 folder or run python src/rebuild_local.py from the repository root.")
+        for path in sorted((ROOT / "report/figures").glob("09_rq2_figure_*.png")):
+            st.image(str(path), width="stretch")
         return
     names, features, activity = study_data(tuple(p.stat().st_mtime_ns for p in FILES + REFS))
     st.subheader("Explore by pickup time", anchor="explorer")
@@ -277,11 +282,13 @@ def browser_status():
 if os.environ.get("IDAV_BROWSER") == "1":
     browser_status()
 view = st.sidebar.radio("Explore", ["Overview", "Compare hours", "Matched routes", "RQ1 · Demand", "RQ2 · Zones and routes",
-                        "RQ3 · Speed", "RQ4 · Fares and tips", "RQ5 · Quality"])
+                        "RQ3 · Speed", "RQ4 · Fares and tips", "RQ5 · Quality", "Evidence"])
 st.sidebar.markdown("**8,914,805** source records  \n**8,781,950** retained  \n**8,781,929** within pickup dates")
 st.sidebar.caption("NYC TLC Yellow Taxi. RQ4–5 use both source files. Other views restrict pickup dates.")
 st.markdown('<div style="font-weight:700;letter-spacing:2px;font-size:.79rem;color:#FFCA32;border-bottom:1px solid #344F70;padding-bottom:9px">URBAN MOBILITY &nbsp; / &nbsp; NEW YORK CITY &nbsp; + &nbsp; MAY – JUNE 2025</div>', unsafe_allow_html=True)
-if view == "Overview":
+if view == "Evidence":
+    explore()
+elif view == "Overview":
     overview()
 elif view == "Compare hours":
     compare()

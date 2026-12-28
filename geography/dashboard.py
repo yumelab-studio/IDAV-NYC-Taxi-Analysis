@@ -74,9 +74,14 @@ def show_places(summary, features, endpoint, area):
     mapped.metric("Mapped trips in selected area", f"{summary.zones['trips'].sum():,}")
     active.metric("Active zones", f"{summary.zones['trips'].gt(0).sum():,}")
     if summary.zones["trips"].gt(0).any():
-        night_chart(zone_map(summary.zones, features, endpoint, fit_to_zones=True),
-                        theme=None, width="stretch", key=f"zone_map:{endpoint}:{area or 'all'}")
-        st.caption("Brighter zones have more recorded trips. Hover for exact counts. Colors rescale for the selected view.")
+        if st.toggle("Use a static zones map (no WebGL)", key="static_zones"):
+            from geography.portable_map import render_map
+            st.image(render_map(features, zones=summary.zones), width="stretch")
+            st.caption("Colors rescale with the filters. Exact values appear in Data & downloads.")
+        else:
+            night_chart(zone_map(summary.zones, features, endpoint, fit_to_zones=True),
+                            theme=None, width="stretch", key=f"zone_map:{endpoint}:{area or 'all'}")
+            st.caption("Brighter zones have more recorded trips. Hover for exact counts. Colors rescale for the selected view.")
         st.subheader("10 busiest zones")
         night_chart(ranked_zones(summary.zones), theme=None, width="stretch", key="zone_ranking")
     else:
@@ -106,10 +111,15 @@ def show_routes(activity, names, features, dates, hours, day_type, endpoint, are
         st.info("No mapped connections match these choices.")
     else:
         st.subheader("Route map · 10 busiest connections")
-        night_chart(route_map(summary.routes, features, top_n=10, fit_to_routes=True),
-                        theme=None, width="stretch",
-                        key=f"route_map:{endpoint}:{pickup_area}:{dropoff_area}:{include_same_zone}")
-        st.caption("Blue marks the origin and yellow marks the destination. Lines connect zone centers, not the actual roads taken. Reverse directions count separately.")
+        if st.toggle("Use a static routes map (no WebGL)", key="static_routes"):
+            from geography.portable_map import render_map
+            st.image(render_map(features, routes=summary.routes), width="stretch")
+            st.caption("Blue dots mark origins. Arrows show direction between zone centers. Rings mark same-zone trips.")
+        else:
+            night_chart(route_map(summary.routes, features, top_n=10, fit_to_routes=True),
+                            theme=None, width="stretch",
+                            key=f"route_map:{endpoint}:{pickup_area}:{dropoff_area}:{include_same_zone}")
+            st.caption("Blue marks the origin and yellow marks the destination. Lines connect zone centers, not the actual roads taken. Reverse directions count separately.")
         st.subheader("10 busiest directed connections")
         ranking = ranked_routes(summary.routes)
         top = summary.routes.head(10)
