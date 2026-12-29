@@ -1,52 +1,21 @@
 ![NYC Yellow Taxi | Time, fares and pickup patterns in New York City, May and June 2025](images/overview/banner.png)
 
 <p align="center">
-  <a href="https://idav-nyc-yellow-taxi.streamlit.app/"><img src="images/overview/launch.svg" alt="Open the public NYC Yellow Taxi GUI" width="360"></a><br>
-  <strong>Open the interactive app in your browser</strong><br>
-  <sub>Public Streamlit app · No sign-in or installation required</sub>
+  <a href="https://idav-nyc-yellow-taxi.streamlit.app/"><img src="images/overview/launch.svg" alt="Launch the public Streamlit dashboard" width="320"></a>
+  &nbsp; <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img src="images/overview/report.svg" alt="Read the illustrated study"></a>
 </p>
 
-<table>
-  <tr>
-    <td width="150" align="center">
-      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img src="images/overview/report-cover.png" width="130" alt="Open the NYC Yellow Taxi PDF report"></a>
-    </td>
-    <td valign="middle">
-      <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img alt="Open report" src="images/overview/report.svg"></a>
-      <h2>NYC Yellow Taxi · PDF</h2>
-      <p>Why did the 11 am group pay more for a slightly shorter ride? We followed the fares from the raw taxi records to 73 groups of comparable trips.</p>
-      <p><a href="report/IDAV_NYC_Yellow_Taxi.pdf"><strong>Open report</strong></a> &nbsp; · &nbsp; <a href="#nyc-yellow-taxi">Explore the README ↓</a></p>
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <a href="presentation/NYC_Yellow_Taxi.pptx?raw=true"><strong>PowerPoint</strong></a> ·
-  <a href="presentation/Present.html?raw=true">Offline animated slides</a> ·
-  <a href="presentation/NYC_Yellow_Taxi.pdf">View slides</a> ·
-  <a href="presentation/README.md">Demo guide</a> ·
-  <a href="presentation/GUI.mp4?raw=true">Watch GUI demo</a> ·
-  <a href="report/SUBMISSION.md">Submission guide</a>
-</p>
-
-<h1 align="center">NYC Yellow Taxi</h1>
-
-<p align="center">
-  <strong>Large-Scale Urban Mobility Analysis Using NYC Taxi Trip Data</strong><br>
+  <strong>NYC Yellow Taxi · May and June 2025</strong><br>
+  8,914,805 records · 61 days · 5 research questions<br>
   University of Sarajevo · Faculty of Electrical Engineering · DSAI<br>
   Introduction to Data Analysis and Visualization · Topic 06
 </p>
 
 <p align="center">
-  <a href="#run-locally"><img alt="Python 3.12" src="images/overview/python.svg"></a>
-  <a href="#dashboard"><img alt="Streamlit dashboard" src="images/overview/app.svg"></a>
-  <a href="#data-and-methods"><img alt="NYC TLC data" src="images/overview/data.svg"></a>
-  <a href="LICENSE"><img alt="MIT license" src="images/overview/license.svg"></a>
-</p>
-
-<p align="center">
-  <a href="notebooks/09_integrated_study.ipynb">Open notebook 09</a> ·
-  <a href="#dashboard">Dashboard</a> ·
+  <a href="#explore-the-study">Findings</a> ·
+  <a href="#dashboard">Dashboard guide</a> ·
+  <a href="notebooks/09_integrated_study.ipynb">Integrated notebook</a> ·
   <a href="#data-and-methods">Methods</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#team">Team</a>
@@ -54,13 +23,11 @@
 
 ## Two fares, six hours apart
 
-Imagine a yellow taxi ride of about 2.4 miles on a weekday. How much difference could six hours make?
+**Why did a slightly shorter trip cost $4.90 more?** We compared standard-rate weekday rides paid by card, all between two and three miles. At 11 am the median ride took 10.2 minutes longer than at 5 am.
 
 [![Two illustrated receipts show group medians of 9.72 minutes and $13.50 at 05:00 versus 19.92 minutes and $18.40 at 11:00](images/overview/meter.svg)](report/tables/10_weekday_fare_duration.csv)
 
-The 11 am group traveled a slightly shorter median distance, yet its median ride took **10.2 minutes longer** and cost **$4.90 more**. These receipts summarize two groups of records. No individual passenger or journey appears here.
-
-We took **8,914,805 records** from the NYC Taxi and Limousine Commission (TLC) and studied how time, location and the way trips are recorded shape the answers. One of our findings even changes which zone ranks first.
+The receipts show group medians. When we matched pickup zone, drop-off zone and distance band, the later group still took longer and cost more in **[all 73 comparisons](#matched-routes)**. The median fare gap across those groups was **$6.30**. Matching changes which trips count and gives each group equal weight. Neither comparison establishes the effect of moving a ride to a different hour.
 
 <details>
 <summary><b>How did we make the two groups comparable?</b></summary>
@@ -73,7 +40,12 @@ We repeated the comparison for cash trips. The median duration rose from **9.43 
 
 </details>
 
-**Would the gap survive matching the pickup and drop-off zones?** [See the 73 comparisons](#matched-routes) · [Reproduce all nine notebooks](#reproduce-the-study)
+### Present the study
+
+| For the audience | For the presenter |
+| --- | --- |
+| [Illustrated report](report/IDAV_NYC_Yellow_Taxi.pdf) · [Slide PDF](presentation/NYC_Yellow_Taxi.pdf) | [PowerPoint](presentation/NYC_Yellow_Taxi.pptx?raw=true) · [Offline animated slides](presentation/Present.html?raw=true) |
+| [Live dashboard](https://idav-nyc-yellow-taxi.streamlit.app/) · [Watch the demo](presentation/GUI.mp4?raw=true) | [Demo guide](presentation/README.md) · [Submission guide](report/SUBMISSION.md) · [Replay all nine notebooks](#reproduce-the-study) |
 
 ## Explore the study
 
@@ -576,7 +548,7 @@ These samples overlap. The price analysis starts again from the two retained fil
 | **[09 · Integrated study](notebooks/09_integrated_study.ipynb)** | **Start here for all five questions, including 2025 geography.** |
 | [Taxi zones and routes](geography/geographic_analysis.ipynb) | How do pickup and drop-off rankings, route counts and borough flows change across May and June 2025? |
 
-### Verification
+### Notebook replay
 
 The original study replay executed notebooks 01–09 and compared the 26 integrated study tables with freshly generated results. Numeric values agreed within absolute tolerance 1e−8. The replay used four locally cached TLC inputs with verified SHA-256 fingerprints. This checks the analysis independently of the original Drive Parquet encoding.
 
@@ -613,7 +585,7 @@ The overview, summary plots and route tables work from a clean clone. For the in
 - **Team copy.** Copy the entire shared Drive folder `IDAV_NYC_Taxi_Analysis/shared_data/v1/` into `data/v1/`. Keep the nested `data/`, `reference/` and `docs/` folders. [File names and manifest](report/TEAM_DATASET_HANDOFF_v1.md).
 - **Local rebuild.** In a fresh clone without `data/v1/`, run `.\.venv\Scripts\python.exe src/rebuild_local.py` on Windows or `.venv/bin/python src/rebuild_local.py` on macOS/Linux. This downloads about 150 MB of public inputs, verifies source fingerprints and refuses to replace an existing v1 directory.
 
-### Verification
+### Local tests
 
 With the environment active, run these checks from the project root.
 
