@@ -1,12 +1,7 @@
-# Keep exported charts and maps out of language statistics.
-report/**/*.html -linguist-detectable
-images/**/*.html -linguist-detectable
-geography/**/*.html -linguist-detectable
+# Standalone Plotly figures and the offline deck are generated exports.
+*.html linguist-generated=true linguist-detectable=false
+presentation/Present.html linguist-documentation=true
 
-# The offline slide deck is presentation material.
-presentation/Present.html linguist-documentation
-
-# Classify study notebooks by their Python kernel.
-*.py linguist-detectable
-notebooks/*.ipynb linguist-language=Python
-geography/geographic_analysis.ipynb linguist-language=Python
+# The notebooks run the Python study.
+*.ipynb linguist-language=Python linguist-detectable=true
+*.py linguist-detectable=true
