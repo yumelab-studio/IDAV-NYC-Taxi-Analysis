@@ -1,0 +1,10 @@
+# Keep exported charts and maps out of language statistics.
+report/**/*.html -linguist-detectable
+images/**/*.html -linguist-detectable
+geography/**/*.html -linguist-detectable
+
+# The offline slide deck is presentation material.
+presentation/Present.html linguist-documentation
+
+# Count Python source separately from Jupyter notebooks.
+*.py linguist-detectable
