@@ -6,5 +6,7 @@ geography/**/*.html -linguist-detectable
 # The offline slide deck is presentation material.
 presentation/Present.html linguist-documentation
 
-# Count Python source separately from Jupyter notebooks.
+# Classify study notebooks by their Python kernel.
 *.py linguist-detectable
+notebooks/*.ipynb linguist-language=Python
+geography/geographic_analysis.ipynb linguist-language=Python
