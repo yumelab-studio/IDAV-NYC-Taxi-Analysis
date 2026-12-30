@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="60" viewBox="0 0 360 60" role="img">
+<title>Watch the dashboard demo (55 seconds)</title>
+<rect width="360" height="60" rx="11" fill="#102B37"/>
+<rect x="2" y="2" width="356" height="56" rx="9" fill="#102B37"/>
+<circle cx="34" cy="30" r="18" fill="#FFCA32"/>
+<path d="M30 21l13 9-13 9Z" fill="#102B37"/>
+<text x="180" text-anchor="middle" y="37" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#FFCA32">WATCH DEMO</text>
+<text x="320" y="36" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="white">55s</text>
+</svg>

@@ -1,7 +1,8 @@
 ![NYC Yellow Taxi | Time, fares and pickup patterns in New York City, May and June 2025](images/overview/banner.png)
 
 <p align="center">
-  <a href="https://idav-nyc-yellow-taxi.streamlit.app/"><img src="images/overview/launch.svg" alt="Launch the public Streamlit dashboard" width="320"></a>
+  <a href="https://idav-nyc-yellow-taxi.streamlit.app/"><img src="images/overview/launch.svg" alt="Launch the public Streamlit dashboard" width="270"></a>
+  &nbsp; <a href="https://cdn.jsdelivr.net/gh/yumelab-studio/IDAV-NYC-Taxi-Analysis@main/presentation/GUI.mp4"><img src="images/overview/demo.svg" alt="Watch demo (55 seconds)" width="270"></a>
   &nbsp; <a href="report/IDAV_NYC_Yellow_Taxi.pdf"><img src="images/overview/report.svg" alt="Read the illustrated study"></a>
 </p>
 
@@ -45,7 +46,7 @@ We repeated the comparison for cash trips. The median duration rose from **9.43 
 | For the audience | For the presenter |
 | --- | --- |
 | [Illustrated report](report/IDAV_NYC_Yellow_Taxi.pdf) · [Slide PDF](presentation/NYC_Yellow_Taxi.pdf) | [PowerPoint](presentation/NYC_Yellow_Taxi.pptx?raw=true) · [Offline animated slides](presentation/Present.html?raw=true) |
-| [Live dashboard](https://idav-nyc-yellow-taxi.streamlit.app/) · [Watch the demo](presentation/GUI.mp4?raw=true) | [Demo guide](presentation/README.md) · [Submission guide](report/SUBMISSION.md) · [Replay all nine notebooks](#reproduce-the-study) |
+| [Live dashboard](https://idav-nyc-yellow-taxi.streamlit.app/) · [Download demo (MP4)](presentation/GUI.mp4?raw=true) | [Demo guide](presentation/README.md) · [Submission guide](report/SUBMISSION.md) · [Replay all nine notebooks](#reproduce-the-study) |
 
 ## Explore the study
 
